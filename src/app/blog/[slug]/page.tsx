@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { blogPosts } from "../../../data/blogPosts";
+import { blogPosts, type BlogPostSummary } from "../../../data/blogPosts";
 import BlogPostClient from "./BlogPostClient";
 
 // ---------------------------------------------------------------------------
@@ -138,7 +138,12 @@ export default function BlogPostPage({
     headline: post.title,
     description: post.excerpt,
     image: [
-      "https://webierstudio.com/og-image.png"
+      {
+        "@type": "ImageObject",
+        url: "https://webierstudio.com/og-image.png",
+        width: 1200,
+        height: 630,
+      },
     ],
     author: {
       "@type": "Person",
@@ -182,12 +187,29 @@ export default function BlogPostPage({
       "@type": "SpeakableSpecification",
       cssSelector: [".post-title", ".post-body-content p"],
     },
-    copyrightYear: 2026,
+    copyrightYear: new Date(post.date).getFullYear() || 2026,
     copyrightHolder: {
       "@type": "Organization",
       name: "Webier Studio"
     }
   };
+
+  // Compute related post summaries on the server to keep the client bundle tiny
+  const relatedPosts: BlogPostSummary[] = blogPosts
+    .filter((p) => p.slug !== post.slug)
+    .map((p) => {
+      let score = 0;
+      if (p.category.toLowerCase() === post.category.toLowerCase()) score += 10;
+      const commonTags = p.tags.filter((t) =>
+        post.tags.some((pt) => pt.toLowerCase() === t.toLowerCase())
+      );
+      score += commonTags.length * 3;
+      const { content: _content, ...summary } = p;
+      return { post: summary, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3)
+    .map((item) => item.post);
 
   // BreadcrumbList Schema for navigation
   const breadcrumbSchema = {
@@ -230,7 +252,7 @@ export default function BlogPostPage({
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      <BlogPostClient slug={params.slug} />
+      <BlogPostClient post={post} relatedPosts={relatedPosts} />
     </>
   );
 }

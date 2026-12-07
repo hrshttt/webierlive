@@ -1,6 +1,15 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Analytics } from "@vercel/analytics/react";
+import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#3533CD",
+  colorScheme: "light",
+};
 
 // ---------------------------------------------------------------------------
 // SEO METADATA — Webier Studio
@@ -140,7 +149,7 @@ export const metadata: Metadata = {
 /** Schema 1 — LocalBusiness / ProfessionalService */
 const localBusinessSchema = {
   "@context": "https://schema.org",
-  "@type": ["ProfessionalService", "WebDesign"],
+  "@type": "ProfessionalService",
   "@id": "https://webierstudio.com/#business",
   name: "Webier Studio",
   url: "https://webierstudio.com",
@@ -183,6 +192,9 @@ const localBusinessSchema = {
     "Next.js Development",
     "React Web Applications",
     "Technical SEO Optimization",
+    "Answer Engine Optimization (AEO)",
+    "Generative Engine Optimization (GEO)",
+    "Programmatic SEO",
     "Core Web Vitals Optimization",
     "UI/UX Design",
     "AI Chatbot Integration",
@@ -276,119 +288,7 @@ const websiteSchema = {
   },
 };
 
-/** Schema 3 — FAQ (Appears in Google rich results / People Also Ask) */
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "What services does Webier Studio offer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Webier Studio offers web development, mobile app development, UI/UX design, SEO & performance optimization, branding, and AI chatbot integration for businesses primarily in the USA.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How much does a website cost at Webier Studio?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Our web design projects start from $500 and scale based on complexity. We offer packages for small businesses, startups, and enterprises. Contact us for a free quote.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How long does it take to build a website?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "A standard business website typically takes 4–8 weeks. More complex projects like e-commerce or web apps can take 6–12 weeks. We always provide a clear timeline before starting.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Does Webier Studio work with clients outside the USA?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes! While we primarily serve US-based businesses, we have successfully worked with clients in the UK, UAE, and India.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do you provide SEO services along with web design?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Absolutely. We build all websites with technical SEO best practices from the ground up, including fast load times, semantic HTML, structured data, and on-page optimization. We also offer ongoing SEO retainer services.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the best tech stack for a business website in 2026?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "For most businesses in 2026, we recommend Next.js with React for the frontend, combined with TypeScript for type safety. This stack offers server-side rendering for SEO, excellent performance scores, and scales effortlessly. For e-commerce, we add headless CMS solutions like Sanity or Shopify's Storefront API.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How much does SEO cost for a small business?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "SEO pricing varies based on competition and goals. At Webier Studio, technical SEO is included with every website build. For ongoing SEO services including content strategy, link building, and monthly reporting, our retainer packages start from $500/month.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is the difference between a template website and custom development?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Template websites use pre-built designs that limit customization, performance, and SEO control. Custom development (what Webier Studio offers) means every element is designed and coded specifically for your brand, optimized for speed, SEO, and conversions. Custom sites typically load 2-5x faster and convert significantly better.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Why is my website slow and how do I fix it?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Common causes of slow websites include unoptimized images, render-blocking JavaScript, poor hosting, excessive plugins, and lack of caching. We fix these through image optimization (WebP/AVIF), code splitting, CDN deployment, lazy loading, and Core Web Vitals optimization. Most sites we optimize achieve 90+ PageSpeed scores.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Do I need a mobile app or is a responsive website enough?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "For most businesses, a well-built responsive website with Progressive Web App (PWA) features is sufficient and more cost-effective. A native mobile app is recommended only if you need offline functionality, push notifications, device hardware access, or have a specific use case like a marketplace or SaaS tool. We help you decide the best approach for your business.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "How important is website speed for SEO and conversions?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Website speed directly affects both SEO rankings and conversion rates. Google uses Core Web Vitals as a ranking factor, and studies show each additional second of load time can reduce conversions by up to 20%. Common causes include unoptimized images, excessive plugins, and poor hosting. At Webier Studio, we optimize every site for sub-second load times.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "Should I use a website builder or get a custom website built?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Website builders like Wix or Squarespace work for simple, budget-conscious needs—a basic portfolio or landing page. However, if your business depends on SEO, performance, and a unique brand experience, a custom-built website using modern frameworks like Next.js offers significantly better speed, flexibility, and long-term value. We help businesses decide which approach fits their stage and goals.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "What is local SEO and does my small business need it?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Local SEO helps your business appear in search results when people nearby search for services you offer—like 'web designer near me' or 'best restaurant in [city]'. For any business serving a specific geographic area, local SEO through Google Business Profile optimization, consistent NAP citations, customer reviews, and location-specific content is one of the highest-ROI marketing investments available.",
-      },
-    },
-  ],
-};
-
-/** Schema 4 — Organization (Triggers Knowledge Panel in Google) */
+/** Schema 3 — Organization (Triggers Knowledge Panel in Google) */
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -426,20 +326,16 @@ export default function RootLayout({
   return (
     <html lang="en" dir="ltr">
       <head>
-        {/* ── Viewport & Theme ─────────────────────────────────────────── */}
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#3533CD" />
-        <meta name="color-scheme" content="light" />
-
         {/* ── Geo Targeting (US-focused) ───────────────────────────────── */}
         <meta name="geo.region" content="US" />
         <meta name="geo.placename" content="United States" />
         <meta name="language" content="English" />
-        <meta name="target" content="all" />
-        <meta name="HandheldFriendly" content="True" />
-        <meta name="MobileOptimized" content="320" />
 
-        {/* ── Preload Fonts for Performance ────────────────────────────── */}
+        {/* ── Preconnect / DNS Prefetch for 3rd-party scripts ──────────── */}
+        <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
+        <link rel="dns-prefetch" href="https://www.chatbase.co" />
+
+        {/* ── Preload Critical Fonts for Performance ───────────────────── */}
         <link
           rel="preload"
           href="/fonts/Satoshi-Regular.woff2"
@@ -455,10 +351,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        {/* ── Favicon / PWA Icons ─────────────────────────────────────── */}
-        <link rel="icon" href="/favicon.png" type="image/png" />
-        <link rel="shortcut icon" href="/favicon.png" type="image/png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        {/* ── PWA Manifest & RSS Feed ──────────────────────────────────── */}
         <link rel="manifest" href="/site.webmanifest" />
         <link
           rel="alternate"
@@ -480,17 +373,15 @@ export default function RootLayout({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-        <script
-          type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify(organizationSchema),
           }}
         />
-
-
-
+      </head>
+      <body className="bg-bg text-[#1a1a1a] min-h-screen relative font-sans selection:bg-[#3533cd] selection:text-white">
+        {children}
+        <Analytics />
+        <SpeedInsights />
         {/* ── 3rd-Party Scripts (deferred) ─────────────────────────────── */}
         {process.env.NODE_ENV === "production" && (
           <Script
@@ -530,17 +421,14 @@ export default function RootLayout({
             `,
           }}
         />
-      </head>
-      <body className="bg-bg text-[#1a1a1a] min-h-screen relative font-sans selection:bg-[#3533cd] selection:text-white">
-        {children}
-        {/* Google Analytics via native Next.js Script */}
+        {/* Google Analytics via native Next.js Script (deferred for faster LCP/TBT) */}
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-VVVMWE8Q0G"
         />
         <Script
           id="google-analytics"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];

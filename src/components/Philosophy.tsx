@@ -29,6 +29,14 @@ const Philosophy = () => {
 
     if (!container || !textElement || !titleElement || !lineElement) return;
 
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) {
+      gsap.set(textElement.querySelectorAll(".word-block"), { opacity: 1, filter: "none", y: 0 });
+      gsap.set(titleElement, { opacity: 1, y: 0 });
+      gsap.set(lineElement, { width: "4rem" });
+      return;
+    }
+
     const ctx = gsap.context(() => {
       /* 1. Scroll Animation — Title */
       gsap.fromTo(
@@ -73,21 +81,15 @@ const Philosophy = () => {
         }
       });
 
-      // Smooth cinematic ripple blur reveal
-      tl.fromTo(wordBlocks, 
+      // Smooth reveal without baking opacity-0 into SSR HTML
+      tl.from(wordBlocks, 
         {
-          opacity: 0,
-          filter: "blur(10px)",
-          y: 15,
-        },
-        {
-          opacity: 1,
-          filter: "blur(0px)",
-          y: 0,
-          stagger: 0.03,
-          duration: 1,
+          opacity: 0.2,
+          y: 12,
+          stagger: 0.025,
+          duration: 0.75,
           ease: "power3.out",
-        }, 
+        },
         0
       );
 
@@ -114,7 +116,7 @@ const Philosophy = () => {
     const container = containerRef.current;
     const glow = glowRef.current;
 
-    if (!container || !glow) return;
+    if (!container || !glow || !window.matchMedia("(pointer: fine)").matches) return;
 
     const xTo = gsap.quickTo(glow, "x", { duration: 0.7, ease: "power2.out" });
     const yTo = gsap.quickTo(glow, "y", { duration: 0.7, ease: "power2.out" });
@@ -170,7 +172,7 @@ const Philosophy = () => {
             
             {"Most agencies sell you a website.".split(" ").map((word, i) => (
               <span key={`line1-${i}`}>
-                <span className="word-block inline-block opacity-0">{word}</span>
+                <span className="word-block inline-block">{word}</span>
                 {" "}
               </span>
             ))}
@@ -188,7 +190,7 @@ const Philosophy = () => {
             >
               {"We build the thing your competitors will WISH they thought of first.".split(" ").map((word, i) => (
                 <span key={`line2-${i}`}>
-                  <span className="word-block inline-block opacity-0">{word}</span>
+                  <span className="word-block inline-block">{word}</span>
                   {" "}
                 </span>
               ))}
@@ -197,7 +199,7 @@ const Philosophy = () => {
             {" "}
             {"No bloated teams. No templates. Just two people who care too much about your business.".split(" ").map((word, i) => (
               <span key={`line3-${i}`}>
-                <span className="word-block inline-block opacity-0">{word}</span>
+                <span className="word-block inline-block">{word}</span>
                 {" "}
               </span>
             ))}

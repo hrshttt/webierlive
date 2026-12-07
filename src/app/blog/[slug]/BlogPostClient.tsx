@@ -4,16 +4,17 @@ import React, { useEffect, useState, useRef } from "react";
 import Lenis from "lenis";
 import { ArrowLeft, Clock, Calendar, ArrowRight, Share2, Check, Twitter, Linkedin } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "../../../Navbar";
 import Contact from "../../../components/Contact";
-import { blogPosts } from "../../../data/blogPosts";
+import type { BlogPost, BlogPostSummary } from "../../../data/blogPosts";
 
 interface BlogPostClientProps {
-  slug: string;
+  post: BlogPost;
+  relatedPosts: BlogPostSummary[];
 }
 
-export default function BlogPostClient({ slug }: BlogPostClientProps) {
-  const post = blogPosts.find((p) => p.slug === slug);
+export default function BlogPostClient({ post, relatedPosts }: BlogPostClientProps) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -83,44 +84,8 @@ export default function BlogPostClient({ slug }: BlogPostClientProps) {
     }
   };
 
-  // 404 Case
-  if (!post) {
-    return (
-      <div className="min-h-screen bg-[#f6f6fa] text-[#1a1a1a] flex flex-col items-center justify-center p-6">
-        <Navbar />
-        <div className="text-center max-w-md bg-white/70 backdrop-blur-md border border-black/5 rounded-3xl p-12 shadow-xl shadow-black/5">
-          <h1 className="font-display font-black text-4xl text-black mb-4">Post Not Found</h1>
-          <p className="font-sans text-black/60 mb-8 font-light">
-            The article you are looking for does not exist or has been relocated to another slug.
-          </p>
-          <Link
-            href="/blog"
-            className="inline-flex items-center gap-2 bg-[#3533cd] hover:bg-[#3533cd]/95 text-white font-bold text-sm uppercase tracking-wider rounded-full py-3.5 px-8 transition-colors shadow-lg shadow-[#3533cd]/15"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back To Blog
-          </Link>
-        </div>
-      </div>
-    );
-  }
-
-  // Semantic relevance-scored Related Posts (prioritizes identical category and overlapping tags)
-  const relatedPosts = blogPosts
-    .filter((p) => p.slug !== post.slug)
-    .map((p) => {
-      let score = 0;
-      if (p.category.toLowerCase() === post.category.toLowerCase()) score += 10;
-      const commonTags = p.tags.filter((t) =>
-        post.tags.some((pt) => pt.toLowerCase() === t.toLowerCase())
-      );
-      score += commonTags.length * 3;
-      return { post: p, score };
-    })
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 3)
-    .map((item) => item.post);
-
-  const postUrl = typeof window !== "undefined" ? window.location.href : `https://webierstudio.com/blog/${post.slug}`;
+  // Semantic relevance-scored Related Posts are computed on the server and passed via props
+  const postUrl = `https://webierstudio.com/blog/${post.slug}`;
   const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}&via=webierstudio`;
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
 
@@ -167,13 +132,15 @@ export default function BlogPostClient({ slug }: BlogPostClientProps) {
             {/* Author Profile and actions bar */}
             <div className="post-author-bar flex flex-wrap items-center justify-between gap-6 border-y border-black/10 py-6 mb-12">
               <div className="flex items-center gap-3">
-                <img
+                <Image
                   src={post.author.avatar}
                   alt={post.author.name}
+                  width={48}
+                  height={48}
                   className="w-12 h-12 rounded-full border border-black/10 object-cover"
                 />
                 <div>
-                  <h4 className="font-bold text-sm text-black">{post.author.name}</h4>
+                  <p className="font-bold text-sm text-black">{post.author.name}</p>
                   <p className="text-xs text-black/50">{post.author.role}</p>
                 </div>
               </div>
@@ -300,6 +267,28 @@ export default function BlogPostClient({ slug }: BlogPostClientProps) {
                 </span>
               ))}
             </div>
+          </div>
+
+          {/* US Conversion CTA Banner */}
+          <div className="max-w-3xl mx-auto mb-20 p-8 md:p-10 rounded-3xl bg-[#3533cd] text-white shadow-xl shadow-[#3533cd]/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div>
+              <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
+                Webier Studio · US Web &amp; SEO Partners
+              </p>
+              <h3 className="font-display font-black text-2xl md:text-3xl leading-tight mb-2">
+                Need help applying this to your website?
+              </h3>
+              <p className="font-sans text-sm md:text-base text-white/80 font-light max-w-xl">
+                Get a free technical speed, SEO, and AI-search readiness audit with a practical roadmap from our Next.js engineering team.
+              </p>
+            </div>
+            <a
+              href="#contact"
+              className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#3533cd] hover:bg-black hover:text-white font-mono text-xs uppercase tracking-widest font-bold transition-colors"
+            >
+              Get Free Audit
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
 
           {/* Related Articles Footer section */}

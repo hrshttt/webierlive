@@ -180,16 +180,14 @@ const Hero: React.FC = () => {
     };
 
     // --- Performance Optimization: Intersection Observer ---
+    let isHeroVisible = true;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          startAnimation();
-        } else {
-          if (animationFrameId.current) {
-            cancelAnimationFrame(animationFrameId.current);
-            animationFrameId.current = null;
-            isRunning = false;
-          }
+        isHeroVisible = entry.isIntersecting;
+        if (!entry.isIntersecting && animationFrameId.current) {
+          cancelAnimationFrame(animationFrameId.current);
+          animationFrameId.current = null;
+          isRunning = false;
         }
       },
       { threshold: 0 }
@@ -205,10 +203,10 @@ const Hero: React.FC = () => {
       canvas.width = width;
       canvas.height = height;
       init();
-      startAnimation();
     };
 
     const handleMouseMove = (e: MouseEvent) => {
+      if (!isHeroVisible) return;
       mouse.x = e.clientX;
       mouse.y = e.clientY;
       lastMouseMoveTime = performance.now();
@@ -238,53 +236,51 @@ const Hero: React.FC = () => {
     };
   }, []);
 
-  // Text Animations
+  // Text Animations (LCP-safe: keeps primary headline & copy immediately visible for FCP/LCP)
   useLayoutEffect(() => {
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReducedMotion) return;
+
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ delay: 0.2 });
+      const tl = gsap.timeline();
 
       tl.from(".hero-title-char", {
-        opacity: 0,
-        filter: "blur(20px)",
-        scale: 1.15,
-        y: 10,
-        duration: 1.2,
+        scale: 1.06,
+        y: 8,
+        duration: 0.75,
         ease: "power4.out",
-        stagger: 0.06,
+        stagger: 0.04,
         onComplete: () => {
-          gsap.set(".hero-title-char", { clearProps: "filter,willChange" });
+          gsap.set(".hero-title-char", { clearProps: "transform,willChange" });
         },
       })
         .from(
           ".hero-tagline",
           {
-            opacity: 0,
-            y: 20,
-            duration: 0.9,
+            y: 12,
+            duration: 0.6,
             ease: "power3.out",
           },
-          "-=0.9"
+          "-=0.6"
         )
         .from(
           ".hero-desc-container",
           {
-            opacity: 0,
-            x: -20,
-            duration: 0.9,
+            x: -10,
+            duration: 0.6,
             ease: "power3.out",
           },
-          "-=0.9"
+          "-=0.6"
         )
         .from(
           ".hero-meta",
           {
-            opacity: 0,
-            y: -10,
-            duration: 0.9,
-            stagger: 0.06,
+            y: -6,
+            duration: 0.6,
+            stagger: 0.05,
             ease: "power3.out",
           },
-          "-=0.9"
+          "-=0.6"
         );
     }, containerRef);
     return () => ctx.revert();
@@ -305,9 +301,9 @@ const Hero: React.FC = () => {
       {/* Content Layer */}
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6 pointer-events-none select-none">
         {/* Top Meta Details */}
-        <div className="absolute top-28 w-full max-w-[90vw] flex justify-between font-display text-xs md:text-sm font-semibold tracking-widest uppercase opacity-40 hero-meta">
-          <span>Digital Agency</span>
-          <span>Web Dev Studio</span>
+        <div className="absolute top-28 w-full max-w-[90vw] flex justify-between font-display text-[10px] sm:text-xs md:text-sm font-semibold tracking-widest uppercase opacity-50 hero-meta">
+          <span>Next.js &amp; SEO Studio</span>
+          <span>Serving US Businesses</span>
         </div>
 
         {/* Massive Headline - SEO Optimized */}
@@ -322,7 +318,7 @@ const Hero: React.FC = () => {
               <span
                 key={i}
                 aria-hidden="true"
-                className="hero-title-char inline-block will-change-[filter,transform,opacity]"
+                className="hero-title-char inline-block will-change-transform"
               >
                 {char}
               </span>
@@ -342,10 +338,49 @@ const Hero: React.FC = () => {
 
           <div className="hero-desc-container w-[65%] md:w-2/3 pl-2 md:pl-4">
             <p className="font-display font-medium text-xs sm:text-sm md:text-2xl text-black leading-relaxed">
-              We exist to disrupt the ordinary. Crafting immersive digital
-              ecosystems where strategy meets pure aesthetic chaos.
+              High-performance Next.js websites, technical SEO, and AI systems built for US businesses that want faster rankings and measurable conversions.
             </p>
           </div>
+        </div>
+
+        {/* Primary US Conversion CTAs */}
+        <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3 md:gap-4 pointer-events-auto hero-meta">
+          <a
+            href="#contact"
+            onClick={(e) => {
+              const el = document.getElementById("contact");
+              if (el) {
+                e.preventDefault();
+                const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
+                if (lenis && typeof lenis.scrollTo === "function") {
+                  lenis.scrollTo(el, { offset: -60, duration: 1.2 });
+                } else {
+                  el.scrollIntoView({ behavior: "smooth" });
+                }
+              }
+            }}
+            className="px-6 py-3 rounded-full bg-[#3533CD] hover:bg-black text-white font-mono text-xs uppercase tracking-widest font-bold shadow-lg shadow-[#3533cd]/20 transition-all duration-300"
+          >
+            Get a Free Quote
+          </a>
+          <a
+            href="#work"
+            onClick={(e) => {
+              const el = document.getElementById("work");
+              if (el) {
+                e.preventDefault();
+                const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
+                if (lenis && typeof lenis.scrollTo === "function") {
+                  lenis.scrollTo(el, { offset: -60, duration: 1.2 });
+                } else {
+                  el.scrollIntoView({ behavior: "smooth" });
+                }
+              }
+            }}
+            className="px-6 py-3 rounded-full bg-white/80 hover:bg-white text-black border border-black/15 font-mono text-xs uppercase tracking-widest font-bold transition-all duration-300"
+          >
+            View US Case Studies
+          </a>
         </div>
       </div>
     </section>

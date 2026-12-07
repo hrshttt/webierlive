@@ -193,7 +193,7 @@ const Services = () => {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    window.addEventListener("resize", animateCards); // Re-calc on resize
+    window.addEventListener("resize", animateCards, { passive: true }); // Re-calc on resize
     animateCards();
 
     return () => {
@@ -345,12 +345,30 @@ const Services = () => {
                       {step.desc}
                     </p>
 
-                    <div className="flex items-center gap-3 md:gap-4 cursor-pointer group w-fit mt-auto lg:mt-0">
+                    <a
+                      href="#contact"
+                      aria-label={`Get a quote for ${step.title}`}
+                      onClick={(e) => {
+                        const el = document.getElementById("contact");
+                        if (el) {
+                          e.preventDefault();
+                          const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
+                          if (lenis && typeof lenis.scrollTo === "function") {
+                            lenis.scrollTo(el, { offset: -60, duration: 1.2 });
+                          } else {
+                            el.scrollIntoView({ behavior: "smooth" });
+                          }
+                        }
+                      }}
+                      className="flex items-center gap-3 md:gap-4 cursor-pointer group w-fit mt-auto lg:mt-0"
+                    >
                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-[#3533CD] group-hover:text-white transition-all">
                         <ArrowRight size={18} className="md:w-5 md:h-5" />
                       </div>
-                      
-                    </div>
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 group-hover:text-[#3533CD] transition-colors">
+                        Start a project
+                      </span>
+                    </a>
                   </div>
 
                 </div>

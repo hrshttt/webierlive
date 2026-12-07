@@ -158,7 +158,7 @@ const Achievements = () => {
           </div>
           <div className="impact-header flex items-center mt-8 md:mt-0">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/50">
-              / Performance 2024
+              / Performance Track Record
             </p>
           </div>
         </div>
@@ -185,23 +185,29 @@ const BentoCard = ({ stat }: { stat: Stat }) => {
     const numberEl = numberRef.current;
     if (!card || !numberEl) return;
 
-    // Number Counter (Synced with Card Appearance)
-    gsap.fromTo(
-      numberEl,
-      { textContent: 0 },
-      {
-        textContent: stat.value,
-        duration: 2,
-        ease: "power2.out",
-        snap: { textContent: 1 }, // Ensures numbers are integers
-        scrollTrigger: {
-          trigger: card,
-          start: "top bottom",
-        },
-      }
-    );
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!prefersReducedMotion) {
+      // Number Counter (SSR renders real stat.value for SEO/AI crawlers; animates visually on scroll)
+      gsap.fromTo(
+        numberEl,
+        { textContent: 0 },
+        {
+          textContent: stat.value,
+          duration: 1.5,
+          ease: "power2.out",
+          snap: { textContent: 1 },
+          scrollTrigger: {
+            trigger: card,
+            start: "top bottom",
+            once: true,
+          },
+        }
+      );
+    }
 
-    // Mouse Move Spotlight Logic
+    if (!window.matchMedia("(pointer: fine)").matches || !spotlightRef.current) return;
+
+    // Mouse Move Spotlight Logic (desktop fine pointer only)
     const xTo = gsap.quickTo(spotlightRef.current, "x", {
       duration: 0.4,
       ease: "power3",
@@ -266,7 +272,7 @@ const BentoCard = ({ stat }: { stat: Stat }) => {
                 : "text-6xl md:text-7xl"
             }`}
           >
-            0
+            {stat.value}
           </span>
           <span
             className={`font-display font-thin text-[#1a1a1a]/40 ml-1 ${

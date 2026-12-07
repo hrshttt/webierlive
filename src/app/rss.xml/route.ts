@@ -20,7 +20,14 @@ export async function GET() {
     return new Date().toUTCString();
   };
 
-  const rssItems = blogPosts
+  const sortedPosts = [...blogPosts].sort((a, b) => {
+    const timeA = new Date(a.date).getTime();
+    const timeB = new Date(b.date).getTime();
+    if (timeB !== timeA) return timeB - timeA;
+    return Number(b.id) - Number(a.id);
+  });
+
+  const rssItems = sortedPosts
     .map((post) => {
       const pubDate = parseToRfc822(post.date);
       const title = escapeXml(post.title);

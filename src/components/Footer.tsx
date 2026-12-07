@@ -20,6 +20,7 @@ interface FooterColumnProps {
 interface MagneticSocialIconProps {
   icon: React.ReactNode;
   link: string;
+  label: string;
 }
 
 interface Position {
@@ -58,10 +59,10 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-start gap-20">
           {/* LEFT TEXT */}
           <div className="flex flex-col gap-8 max-w-xl">
-            <h3 className="font-display text-6xl md:text-7xl font-black leading-[0.9]">
+            <p className="font-display text-6xl md:text-7xl font-black leading-[0.9]">
               Webier <br />
               Studio.
-            </h3>
+            </p>
 
             <p className="font-sans text-white/80 text-xl leading-relaxed max-w-md font-light">
               We exist to eliminate the gap between{" "}
@@ -105,10 +106,12 @@ const Footer = () => {
           <MagneticSocialIcon
             icon={<Instagram size={20} />}
             link={socialLinks.instagram}
+            label="Follow Webier Studio on Instagram"
           />
           <MagneticSocialIcon
             icon={<Linkedin size={20} />}
             link={socialLinks.linkedin}
+            label="Connect with Webier Studio on LinkedIn"
           />
         </div>
       </div>
@@ -208,7 +211,7 @@ const StarIcon = () => (
    MAGNETIC SOCIAL ICON (Updated Force)
 ----------------------------------------------- */
 
-const MagneticSocialIcon = ({ icon, link }: MagneticSocialIconProps) => {
+const MagneticSocialIcon = ({ icon, link, label }: MagneticSocialIconProps) => {
   const ref = useRef<HTMLAnchorElement | null>(null);
   const [pos, setPos] = useState<Position>({ x: 0, y: 0 });
 
@@ -220,6 +223,7 @@ const MagneticSocialIcon = ({ icon, link }: MagneticSocialIconProps) => {
       href={link}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label={label}
       ref={ref}
       onMouseMove={(e: React.MouseEvent<HTMLAnchorElement>) => {
         if (!ref.current) return;

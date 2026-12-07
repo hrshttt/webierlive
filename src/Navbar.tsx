@@ -183,7 +183,6 @@ const Navbar = () => {
         className="pointer-events-auto relative bg-white/90 backdrop-blur-xl border border-white/40 shadow-xl shadow-black/5 rounded-full px-4 py-2 md:px-2 md:py-2 flex items-center justify-between md:justify-center md:gap-2 w-full md:w-auto max-w-[500px] md:max-w-none transition-all duration-300 z-50"
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        role="navigation"
         aria-label="Main Navigation"
       >
         {/* Spotlight Effect */}
@@ -301,6 +300,7 @@ const Navbar = () => {
           className="md:hidden relative z-50 p-2 w-10 h-10 flex flex-col justify-center gap-1.5 group cursor-pointer"
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           aria-label="Toggle Menu"
+          aria-expanded={isMobileMenuOpen}
         >
           <span
             className={`w-5 h-0.5 bg-black rounded-full transition-all duration-300 ${
@@ -401,7 +401,7 @@ const MagneticItem = ({ children }: MagneticItemProps) => {
 
   useEffect(() => {
     const el = magnetic.current;
-    if (!el) return;
+    if (!el || !window.matchMedia("(pointer: fine)").matches) return;
 
     const xTo = gsap.quickTo(el, "x", { duration: 0.4, ease: "power3.out" });
     const yTo = gsap.quickTo(el, "y", { duration: 0.4, ease: "power3.out" });

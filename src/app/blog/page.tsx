@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import BlogListClient from "./BlogListClient";
-import { blogPosts } from "../../data/blogPosts";
+import { blogPosts, type BlogPostSummary } from "../../data/blogPosts";
 
 // ---------------------------------------------------------------------------
 // SEO METADATA — Blog Listing Page
@@ -122,9 +122,11 @@ const breadcrumbSchema = {
 };
 
 // ---------------------------------------------------------------------------
-// PAGE COMPONENT (Server Component — renders client UI)
+// PAGE COMPONENT (Server Component — renders client UI with lightweight summaries)
 // ---------------------------------------------------------------------------
 export default function BlogPage() {
+  const postSummaries: BlogPostSummary[] = blogPosts.map(({ content: _content, ...summary }) => summary);
+
   return (
     <>
       <script
@@ -140,7 +142,7 @@ export default function BlogPage() {
         }}
       />
       <Suspense fallback={<div className="min-h-screen bg-[#f6f6fa]" />}>
-        <BlogListClient />
+        <BlogListClient posts={postSummaries} />
       </Suspense>
     </>
   );

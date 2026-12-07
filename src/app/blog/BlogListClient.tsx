@@ -5,11 +5,18 @@ import { useSearchParams } from "next/navigation";
 import Lenis from "lenis";
 import { Search, ArrowRight, ArrowLeft, BookOpen, Clock, Calendar, ArrowUpDown, ChevronDown, Check } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import Navbar from "../../Navbar";
 import Contact from "../../components/Contact";
-import { blogPosts } from "../../data/blogPosts";
+import type { BlogPostSummary } from "../../data/blogPosts";
 
-export default function BlogListClient() {
+const CATEGORIES = ["All", "Development", "Design", "SEO", "Business", "Security", "AI Systems"];
+
+interface BlogListClientProps {
+  posts: BlogPostSummary[];
+}
+
+export default function BlogListClient({ posts }: BlogListClientProps) {
   const searchParams = useSearchParams();
   const paramQ = searchParams?.get("q") || "";
   const paramCat = searchParams?.get("category") || "";
@@ -42,7 +49,7 @@ export default function BlogListClient() {
       setSearchQuery(paramQ);
     }
     if (paramCat) {
-      const match = categories.find((c) => c.toLowerCase() === paramCat.toLowerCase());
+      const match = CATEGORIES.find((c) => c.toLowerCase() === paramCat.toLowerCase());
       if (match) setSelectedCategory(match);
     }
   }, [paramQ, paramCat]);
@@ -94,13 +101,13 @@ export default function BlogListClient() {
 
   // All posts sorted by newest date first (for Featured Post & Recent Contributions)
   const latestSortedPosts = useMemo(() => {
-    return [...blogPosts].sort((a, b) => {
+    return [...posts].sort((a, b) => {
       const timeA = new Date(a.date).getTime();
       const timeB = new Date(b.date).getTime();
       if (timeB !== timeA) return timeB - timeA;
       return Number(b.id) - Number(a.id);
     });
-  }, []);
+  }, [posts]);
 
   // Featured Post: The #1 newest post on the website
   const featuredPost = latestSortedPosts[0];
@@ -116,7 +123,7 @@ export default function BlogListClient() {
       return latestSortedPosts;
     }
     if (sortMode === "oldest") {
-      return [...blogPosts].sort((a, b) => {
+      return [...posts].sort((a, b) => {
         const timeA = new Date(a.date).getTime();
         const timeB = new Date(b.date).getTime();
         if (timeA !== timeB) return timeA - timeB;
@@ -124,7 +131,7 @@ export default function BlogListClient() {
       });
     }
     // "shuffle" - Daily Random Mix
-    const list = [...blogPosts];
+    const list = [...posts];
     let s = dailySeed;
     for (let i = list.length - 1; i > 0; i--) {
       s = (s * 9301 + 49297) % 233280;
@@ -133,17 +140,18 @@ export default function BlogListClient() {
       [list[i], list[j]] = [list[j], list[i]];
     }
     return list;
-  }, [sortMode, dailySeed, latestSortedPosts]);
+  }, [sortMode, dailySeed, latestSortedPosts, posts]);
 
   // Filtering Logic (respects sortMode)
   const filteredPosts = useMemo(() => {
-    const list = blogPosts.filter((post) => {
+    const query = searchQuery.toLowerCase();
+    const list = posts.filter((post) => {
       const matchesCategory =
         selectedCategory === "All" || post.category === selectedCategory;
       const matchesSearch =
-        post.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.excerpt.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        post.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        post.title.toLowerCase().includes(query) ||
+        post.excerpt.toLowerCase().includes(query) ||
+        post.tags.some((tag) => tag.toLowerCase().includes(query));
       return matchesCategory && matchesSearch;
     });
 
@@ -172,10 +180,7 @@ export default function BlogListClient() {
       [list[i], list[j]] = [list[j], list[i]];
     }
     return list;
-  }, [selectedCategory, searchQuery, sortMode, dailySeed]);
-
-  // Unique Categories list
-  const categories = ["All", "Development", "Design", "SEO", "Business", "Security", "AI Systems"];
+  }, [selectedCategory, searchQuery, sortMode, dailySeed, posts]);
 
   // Category Colors
   const getCategoryColor = (cat: string) => {
@@ -332,7 +337,7 @@ export default function BlogListClient() {
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 border-b border-black/10 pb-8 mb-12">
           {/* Categories Pill List */}
           <div className="flex flex-nowrap md:flex-wrap items-center gap-2 md:gap-3 overflow-x-auto px-2 py-2 scrollbar-none w-full">
-            {categories.map((cat) => {
+            {CATEGORIES.map((cat) => {
               const isActive = selectedCategory === cat;
               return (
                 <button
@@ -358,6 +363,7 @@ export default function BlogListClient() {
           <div className="relative w-full md:max-w-xs">
             <input
               type="text"
+              aria-label="Search articles"
               placeholder="Search articles..."
               value={searchQuery}
               onChange={(e) => {
@@ -400,13 +406,15 @@ export default function BlogListClient() {
                   <div className="flex flex-col gap-6">
                     {/* Author detail */}
                     <div className="flex items-center gap-3 border-t border-black/5 pt-6">
-                      <img
+                      <Image
                         src={featuredPost.author.avatar}
                         alt={featuredPost.author.name}
+                        width={40}
+                        height={40}
                         className="w-10 h-10 rounded-full border border-black/10 object-cover"
                       />
                       <div>
-                        <h4 className="font-bold text-sm text-black">{featuredPost.author.name}</h4>
+                        <p className="font-bold text-sm text-black">{featuredPost.author.name}</p>
                         <p className="text-xs text-black/50">{featuredPost.author.role}</p>
                       </div>
                       <span className="ml-auto font-mono text-xs text-black/40 uppercase tracking-wider">{featuredPost.date}</span>
@@ -485,13 +493,15 @@ export default function BlogListClient() {
                           </div>
 
                           <div className="border-t border-black/5 pt-5 flex items-center gap-3">
-                            <img
+                            <Image
                               src={post.author.avatar}
                               alt={post.author.name}
+                              width={32}
+                              height={32}
                               className="w-8 h-8 rounded-full object-cover border border-black/10"
                             />
                             <div>
-                              <h4 className="font-bold text-xs text-black">{post.author.name}</h4>
+                              <p className="font-bold text-xs text-black">{post.author.name}</p>
                               <p className="text-[10px] text-black/50">{post.author.role}</p>
                             </div>
                             <div className="ml-auto w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-[#3533cd] group-hover:bg-[#3533cd] group-hover:text-white transition-all duration-300">
@@ -548,13 +558,15 @@ export default function BlogListClient() {
                       </div>
 
                       <div className="border-t border-black/5 pt-5 flex items-center gap-3">
-                        <img
+                        <Image
                           src={post.author.avatar}
                           alt={post.author.name}
+                          width={32}
+                          height={32}
                           className="w-8 h-8 rounded-full object-cover border border-black/10"
                         />
                         <div>
-                          <h4 className="font-bold text-xs text-black">{post.author.name}</h4>
+                          <p className="font-bold text-xs text-black">{post.author.name}</p>
                           <p className="text-[10px] text-black/50">{post.author.role}</p>
                         </div>
                         <div className="ml-auto w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-[#3533cd] group-hover:bg-[#3533cd] group-hover:text-white transition-all duration-300">
@@ -573,7 +585,7 @@ export default function BlogListClient() {
                     onClick={() => setShowAllPublications(true)}
                     className="px-8 py-4 bg-[#1a1a1a] hover:bg-[#3533cd] active:scale-98 text-white rounded-full font-mono text-sm uppercase tracking-widest transition-all duration-300 shadow-lg shadow-black/10 cursor-pointer flex items-center gap-2"
                   >
-                    Show All Articles ({blogPosts.length})
+                    Show All Articles ({posts.length})
                     <ArrowRight className="w-4.5 h-4.5 transform rotate-90" />
                   </button>
                 </div>
@@ -638,13 +650,15 @@ export default function BlogListClient() {
                       </div>
 
                       <div className="border-t border-black/5 pt-5 flex items-center gap-3">
-                        <img
+                        <Image
                           src={post.author.avatar}
                           alt={post.author.name}
+                          width={32}
+                          height={32}
                           className="w-8 h-8 rounded-full object-cover border border-black/10"
                         />
                         <div>
-                          <h4 className="font-bold text-xs text-black">{post.author.name}</h4>
+                          <p className="font-bold text-xs text-black">{post.author.name}</p>
                           <p className="text-[10px] text-black/50">{post.author.role}</p>
                         </div>
                         <div className="ml-auto w-8 h-8 rounded-full bg-black/5 flex items-center justify-center text-[#3533cd] group-hover:bg-[#3533cd] group-hover:text-white transition-all duration-300">

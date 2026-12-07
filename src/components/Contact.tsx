@@ -55,43 +55,43 @@ const ContactForm = () => {
     <form onSubmit={handleSubmit} className="w-full max-w-3xl mx-auto flex flex-col gap-8 text-left mt-16 z-20 relative bg-white md:bg-white/50 md:backdrop-blur-xl p-8 md:p-12 rounded-[2rem] border border-black/5 shadow-xl">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="flex flex-col gap-2">
-          <label className="font-mono text-xs uppercase tracking-widest text-black/60">Name</label>
-          <input required name="name" type="text" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors" placeholder="John Doe" />
+          <label htmlFor="contact-name" className="font-mono text-xs uppercase tracking-widest text-black/60">Name</label>
+          <input id="contact-name" required name="name" type="text" autoComplete="name" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors" placeholder="John Doe" />
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-mono text-xs uppercase tracking-widest text-black/60">Email</label>
-          <input required name="email" type="email" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors" placeholder="john@example.com" />
+          <label htmlFor="contact-email" className="font-mono text-xs uppercase tracking-widest text-black/60">Email</label>
+          <input id="contact-email" required name="email" type="email" autoComplete="email" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors" placeholder="john@example.com" />
         </div>
       </div>
       
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="flex flex-col gap-2">
-          <label className="font-mono text-xs uppercase tracking-widest text-black/60">Service Interested In</label>
-          <select required name="service" defaultValue="" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors appearance-none">
+          <label htmlFor="contact-service" className="font-mono text-xs uppercase tracking-widest text-black/60">Service Interested In</label>
+          <select id="contact-service" required name="service" defaultValue="" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors appearance-none">
             <option value="" disabled>Select a service</option>
             <option value="Web Development">Web Development</option>
             <option value="SEO">SEO</option>
             <option value="AI Automation">AI Automation</option>
             <option value="Branding">Branding</option>
-            <option value="Google & Meta Ads">Google & Meta Ads</option>
+            <option value="Google & Meta Ads">Google &amp; Meta Ads</option>
             <option value="Other">Other</option>
           </select>
         </div>
         <div className="flex flex-col gap-2">
-          <label className="font-mono text-xs uppercase tracking-widest text-black/60">Budget Range</label>
-          <select required name="budget" defaultValue="" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors appearance-none">
-            <option value="" disabled>Select a budget</option>
-            <option value="Under $500">Under $500</option>
-            <option value="$500–$1,500">$500–$1,500</option>
-            <option value="$1,500–$5,000">$1,500–$5,000</option>
-            <option value="$5,000+">$5,000+</option>
+          <label htmlFor="contact-budget" className="font-mono text-xs uppercase tracking-widest text-black/60">Budget Range</label>
+          <select id="contact-budget" required name="budget" defaultValue="" className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors appearance-none">
+            <option value="" disabled>Select a budget (USD)</option>
+            <option value="$500–$1,500">$500–$1,500 (Starter Website / Audit)</option>
+            <option value="$1,500–$5,000">$1,500–$5,000 (Business / Hospitality Site)</option>
+            <option value="$5,000+">$5,000+ (Custom Web App / Platform)</option>
+            <option value="Ongoing SEO / Retainer">$500+/mo (Ongoing SEO &amp; AI Growth)</option>
           </select>
         </div>
       </div>
 
       <div className="flex flex-col gap-2">
-        <label className="font-mono text-xs uppercase tracking-widest text-black/60">Message</label>
-        <textarea required name="message" rows={4} className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
+        <label htmlFor="contact-message" className="font-mono text-xs uppercase tracking-widest text-black/60">Message</label>
+        <textarea id="contact-message" required name="message" rows={4} className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
       </div>
 
       <button type="submit" disabled={status === 'loading' || status === 'success'} className="mt-4 bg-[#1a1a1a] hover:bg-[#3533cd] active:scale-[0.98] active:bg-[#2a28a3] text-white py-5 rounded-full font-mono text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 group">
@@ -134,7 +134,7 @@ const Contact = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FFC947]"></span>
             </span>
             <span className="font-mono text-xs uppercase tracking-widest text-black/60">
-              Available for new projects
+              US Time-Zone Overlap · 24h Response · Free Site &amp; SEO Audit
             </span>
           </div>
         </div>

@@ -6,29 +6,29 @@ const projects = [
   {
     id: "01",
     title: "EASTPOINTE",
-    desc: "A luxury lake cabin experience balancing rugged nature with refined comfort.",
+    desc: "Luxury lake cabin hospitality website near Kansas City, Missouri—built for direct bookings, local SEO, and fast mobile conversion.",
     year: "2024",
     video: "/eastpointe-opt.mp4",
     poster: "/eastpointe-poster.webp",
     link: "https://www.eastpointekc.com/",
-    tags: ["Hospitality", "Next.js", "TailwindCSS", "SEO"],
+    tags: ["Kansas City, USA", "Next.js", "Direct Bookings", "SEO"],
     accentColor: "from-[#148ac4]/10 to-[#3533cd]/5",
   },
   {
     id: "02",
     title: "KORDEN TECH",
-    desc: "A high-performance semiconductor brand showcasing cutting-edge tech products.",
+    desc: "High-performance B2B website for semiconductor and critical component sourcing, engineered for technical credibility and speed.",
     year: "2025",
     video: "/korden-opt.mp4",
     poster: "/korden-poster.webp",
     link: "https://www.korden.tech/",
-    tags: ["Semiconductor", "React", "UX/UI Design", "Performance"],
+    tags: ["B2B Semiconductor", "React", "UI/UX Design", "Performance"],
     accentColor: "from-[#3533cd]/10 to-[#3533cd]/5",
   },
   {
     id: "03",
     title: "SOZO CORPORATE",
-    desc: "Premium modern clothing brand crafting minimalist high-quality fashion essentials.",
+    desc: "Independent modern streetwear e-commerce brand crafted for high-speed product discovery and conversion-focused storytelling.",
     year: "2025",
     video: "/sozo-opt.mp4",
     poster: "/sozo-poster.webp",
@@ -38,7 +38,7 @@ const projects = [
   }
 ];
 
-const ProjectVideo = ({ src, poster }: { src: string; poster: string }) => {
+const ProjectVideo = ({ src, poster, title }: { src: string; poster: string; title: string }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isNearViewport, setIsNearViewport] = useState(false);
 
@@ -73,6 +73,7 @@ const ProjectVideo = ({ src, poster }: { src: string; poster: string }) => {
       loop
       playsInline 
       preload="none"
+      aria-label={`${title} project preview video`}
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform transform-gpu" 
     />
   );
@@ -80,28 +81,6 @@ const ProjectVideo = ({ src, poster }: { src: string; poster: string }) => {
 
 const SelectedWorks = () => {
   const container = useRef<HTMLElement>(null);
-  const [hasIntersected, setHasIntersected] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setHasIntersected(true);
-          observer.disconnect();
-        }
-      },
-      {
-        rootMargin: "0px 0px -100px 0px", // triggers slightly before entering
-        threshold: 0.05,
-      }
-    );
-
-    if (container.current) {
-      observer.observe(container.current);
-    }
-
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <section 
@@ -163,7 +142,7 @@ const SelectedWorks = () => {
               <div className="aspect-[16/10] overflow-hidden rounded-[18px] m-3 relative bg-slate-950 border border-slate-200/20 shadow-sm">
                 
                 {/* Autoplaying Hardware-Accelerated Video with Instant Poster */}
-                <ProjectVideo src={project.video} poster={project.poster} />
+                <ProjectVideo src={project.video} poster={project.poster} title={project.title} />
                 
                 {/* Dark overlay on hover */}
                 <div className="absolute inset-0 bg-slate-950/0 group-hover:bg-slate-950/20 transition-colors duration-500 pointer-events-none" />
