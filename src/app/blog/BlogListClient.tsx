@@ -394,7 +394,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                       </span>
                     </div>
 
-                    <h2 className="font-display font-black text-3xl md:text-5xl lg:text-6xl leading-[1.05] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-6 max-w-4xl">
+                    <h2 className="font-helvetica font-bold tracking-tight text-3xl md:text-5xl lg:text-6xl leading-[1.08] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-6 max-w-4xl">
                       {featuredPost.title}
                     </h2>
 
@@ -483,7 +483,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                               </span>
                             </div>
 
-                            <h3 className="font-display font-bold text-xl leading-[1.15] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-3 min-h-[50px] line-clamp-2">
+                            <h3 className="font-helvetica font-bold tracking-tight text-xl leading-[1.2] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-3 min-h-[50px] line-clamp-2">
                               {post.title}
                             </h3>
 
@@ -548,7 +548,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                           </span>
                         </div>
 
-                        <h3 className="font-display font-bold text-xl leading-[1.15] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-3 min-h-[50px] line-clamp-2">
+                        <h3 className="font-helvetica font-bold tracking-tight text-xl leading-[1.2] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-3 min-h-[50px] line-clamp-2">
                           {post.title}
                         </h3>
 
@@ -640,7 +640,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                           </span>
                         </div>
 
-                        <h3 className="font-display font-bold text-xl leading-[1.15] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-3 min-h-[50px] line-clamp-2">
+                        <h3 className="font-helvetica font-bold tracking-tight text-xl leading-[1.2] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-3 min-h-[50px] line-clamp-2">
                           {post.title}
                         </h3>
 

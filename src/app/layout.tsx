@@ -161,7 +161,7 @@ const localBusinessSchema = {
   foundingDate: "2025",
   numberOfEmployees: {
     "@type": "QuantitativeValue",
-    value: 2,
+    value: 7,
   },
   areaServed: [
     {

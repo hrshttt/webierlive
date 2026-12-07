@@ -299,7 +299,7 @@ const Hero: React.FC = () => {
       />
 
       {/* Content Layer */}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6 pointer-events-none select-none">
+      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-6 md:pt-16 lg:pt-20 pointer-events-none select-none">
         {/* Top Meta Details */}
         <div className="absolute top-28 w-full max-w-[90vw] flex justify-between font-display text-[10px] sm:text-xs md:text-sm font-semibold tracking-widest uppercase opacity-50 hero-meta">
           <span>Next.js &amp; SEO Studio</span>
@@ -307,7 +307,7 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Massive Headline - SEO Optimized */}
-        <div className="flex flex-col items-center mix-blend-multiply">
+        <div className="flex flex-col items-center mix-blend-multiply md:mt-6">
           <h1
             aria-label="Webier Studio — Premium Web Design, SEO & AI Systems Agency"
             className="font-display font-bold text-[18vw] leading-[0.8] tracking-tighter text-blue-800 transform scale-x-125 origin-center hero-title overflow-visible whitespace-nowrap"
@@ -327,7 +327,7 @@ const Hero: React.FC = () => {
         </div>
 
         {/* Sub-content Container */}
-        <div className="mt-12 md:mt-24 flex flex-row items-start text-left gap-4 md:gap-8 max-w-4xl mix-blend-multiply px-4 w-full justify-center">
+        <div className="mt-12 md:mt-16 flex flex-row items-start text-left gap-4 md:gap-8 max-w-4xl mix-blend-multiply px-4 w-full justify-center">
           <h2 className="hero-tagline font-display font-bold text-[10px] sm:text-xs md:text-xl text-accent2 tracking-[0.15em] md:tracking-[0.25em] uppercase w-[35%] md:w-1/3 text-right pt-1 md:pt-2">
             Beyond Digital
             <br />
@@ -341,46 +341,6 @@ const Hero: React.FC = () => {
               High-performance Next.js websites, technical SEO, and AI systems built for US businesses that want faster rankings and measurable conversions.
             </p>
           </div>
-        </div>
-
-        {/* Primary US Conversion CTAs */}
-        <div className="mt-8 md:mt-10 flex flex-wrap items-center justify-center gap-3 md:gap-4 pointer-events-auto hero-meta">
-          <a
-            href="#contact"
-            onClick={(e) => {
-              const el = document.getElementById("contact");
-              if (el) {
-                e.preventDefault();
-                const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
-                if (lenis && typeof lenis.scrollTo === "function") {
-                  lenis.scrollTo(el, { offset: -60, duration: 1.2 });
-                } else {
-                  el.scrollIntoView({ behavior: "smooth" });
-                }
-              }
-            }}
-            className="px-6 py-3 rounded-full bg-[#3533CD] hover:bg-black text-white font-mono text-xs uppercase tracking-widest font-bold shadow-lg shadow-[#3533cd]/20 transition-all duration-300"
-          >
-            Get a Free Quote
-          </a>
-          <a
-            href="#work"
-            onClick={(e) => {
-              const el = document.getElementById("work");
-              if (el) {
-                e.preventDefault();
-                const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
-                if (lenis && typeof lenis.scrollTo === "function") {
-                  lenis.scrollTo(el, { offset: -60, duration: 1.2 });
-                } else {
-                  el.scrollIntoView({ behavior: "smooth" });
-                }
-              }
-            }}
-            className="px-6 py-3 rounded-full bg-white/80 hover:bg-white text-black border border-black/15 font-mono text-xs uppercase tracking-widest font-bold transition-all duration-300"
-          >
-            View US Case Studies
-          </a>
         </div>
       </div>
     </section>

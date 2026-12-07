@@ -40,41 +40,97 @@ const projects = [
 
 const ProjectVideo = ({ src, poster, title }: { src: string; poster: string; title: string }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [isNearViewport, setIsNearViewport] = useState(false);
+  const [shouldLoad, setShouldLoad] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
 
+  // 1. Start loading the video slightly before it scrolls into view
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const observer = new IntersectionObserver(
+    const loadObserver = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          setIsNearViewport(true);
-          video.play().catch(() => {});
-        } else {
-          video.pause();
+          setShouldLoad(true);
+          loadObserver.disconnect();
         }
       },
-      { threshold: 0.1, rootMargin: "150px" }
+      { threshold: 0, rootMargin: "400px 0px" }
     );
 
-    observer.observe(video);
-    return () => {
-      observer.disconnect();
-    };
+    loadObserver.observe(video);
+    return () => loadObserver.disconnect();
   }, []);
 
+  // 2. Play when visible in viewport, pause when scrolled away
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    const playObserver = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0.15 }
+    );
+
+    playObserver.observe(video);
+    return () => playObserver.disconnect();
+  }, []);
+
+  // 3. Enforce muted DOM property + trigger play once src is attached & visible
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+
+    video.defaultMuted = true;
+    video.muted = true;
+    video.playsInline = true;
+
+    if (isVisible) {
+      const attemptPlay = () => {
+        video.muted = true;
+        const p = video.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {});
+        }
+      };
+
+      if (video.readyState >= 2) {
+        attemptPlay();
+      } else {
+        video.load();
+        attemptPlay();
+      }
+    } else {
+      video.pause();
+    }
+  }, [shouldLoad, isVisible]);
+
   return (
-    <video 
+    <video
       ref={videoRef}
-      src={isNearViewport ? src : undefined}
+      src={shouldLoad ? src : undefined}
       poster={poster}
-      muted 
+      autoPlay={shouldLoad}
+      muted
       loop
-      playsInline 
-      preload="none"
+      playsInline
+      preload={shouldLoad ? "auto" : "none"}
+      onLoadedData={(e) => {
+        if (isVisible) {
+          e.currentTarget.muted = true;
+          e.currentTarget.play().catch(() => {});
+        }
+      }}
+      onCanPlay={(e) => {
+        if (isVisible && e.currentTarget.paused) {
+          e.currentTarget.muted = true;
+          e.currentTarget.play().catch(() => {});
+        }
+      }}
       aria-label={`${title} project preview video`}
-      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform transform-gpu" 
+      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform transform-gpu"
     />
   );
 };
@@ -99,7 +155,7 @@ const SelectedWorks = () => {
 
       {/* HEADER */}
       <div className="max-w-[1400px] mx-auto px-4 md:px-8 lg:px-12 mb-12 md:mb-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200/60 pb-8">
+        <div className="flex flex-col items-center text-center md:flex-row md:justify-between md:items-end md:text-left gap-6 border-b border-slate-200/60 pb-8">
           <div>
            
             

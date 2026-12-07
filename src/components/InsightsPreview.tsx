@@ -19,13 +19,10 @@ export default function InsightsPreview() {
       className="relative w-full bg-white text-[#1a1a1a] py-24 md:py-32 px-4 md:px-12 lg:px-24 border-t border-black/5"
     >
       <div className="max-w-[1400px] mx-auto">
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 border-b border-black/10 pb-8 mb-12">
+        <div className="flex flex-col items-center text-center md:flex-row md:justify-between md:items-end md:text-left gap-6 border-b border-black/10 pb-8 mb-12">
           <div>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-black/50 mb-3">
-              / 2027 Growth Playbooks
-            </p>
-            <h2 className="font-display text-5xl md:text-7xl font-black uppercase tracking-tighter text-[#3533CD] leading-[0.9]">
-              Latest{" "}
+            <h2 className="font-display text-5xl md:text-7xl lg:text-9xl font-black uppercase tracking-tighter text-[#3533CD] leading-[0.85]">
+              Latest <br />
               <span
                 className="text-transparent"
                 style={{ WebkitTextStroke: "1px #0f172a" }}
@@ -37,10 +34,10 @@ export default function InsightsPreview() {
 
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-black text-white hover:bg-[#3533cd] font-mono text-xs uppercase tracking-widest transition-colors"
+            className="group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border border-black/15 hover:border-[#3533CD] text-black hover:text-[#3533CD] font-helvetica font-bold text-sm tracking-tight transition-colors duration-300"
           >
             Explore All {blogPosts.length} Guides
-            <ArrowRight size={14} />
+            <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform duration-300" />
           </Link>
         </div>
 
@@ -64,7 +61,7 @@ export default function InsightsPreview() {
                     </span>
                   </div>
 
-                  <h3 className="font-display font-bold text-xl md:text-2xl leading-snug text-black group-hover:text-[#3533cd] transition-colors mb-3">
+                  <h3 className="font-helvetica font-bold tracking-tight text-xl md:text-2xl leading-snug text-black group-hover:text-[#3533cd] transition-colors mb-3">
                     {post.title}
                   </h3>
 

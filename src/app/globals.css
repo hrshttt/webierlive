@@ -4,6 +4,7 @@
 @theme {
   --font-sans: "Satoshi", sans-serif;
   --font-display: "Clash Display", sans-serif;
+  --font-helvetica: "Helvetica Neue", Helvetica, Arial, sans-serif;
 
   --color-bg: #f6f6fa;
   --color-primary: #000000;

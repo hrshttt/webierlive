@@ -337,7 +337,7 @@ const Services = () => {
                       {step.subtitle}
                     </span>
 
-                    <h3 className="text-2xl md:text-5xl font-bold text-slate-900 mb-3 md:mb-6">
+                    <h3 className="font-helvetica font-extrabold tracking-tight text-2xl md:text-5xl text-slate-900 mb-3 md:mb-6">
                       {step.title}
                     </h3>
 

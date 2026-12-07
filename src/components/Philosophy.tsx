@@ -168,7 +168,7 @@ const Philosophy = () => {
 
         {/* RIGHT */}
         <div className="lg:col-span-8">
-          <p className="font-sans text-3xl md:text-5xl lg:text-6xl font-medium leading-[1.35] text-[#000000] tracking-tight" ref={textRef as any}>
+          <p className="font-helvetica text-3xl md:text-5xl lg:text-6xl font-medium leading-[1.35] text-[#000000] tracking-tight" ref={textRef as any}>
             
             {"Most agencies sell you a website.".split(" ").map((word, i) => (
               <span key={`line1-${i}`}>

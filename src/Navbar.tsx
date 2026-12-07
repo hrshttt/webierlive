@@ -3,9 +3,8 @@ import React, { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import gsap from "gsap";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 
-// Links configuration
-// ENSURE THESE IDS MATCH YOUR SECTION IDS EXACTLY
 const navLinks = ["About", "Services", "Process", "Work", "Impact", "Blog"];
 
 const Navbar = () => {
@@ -15,7 +14,6 @@ const Navbar = () => {
 
   const navRef = useRef<HTMLElement>(null);
   const spotlightRef = useRef<HTMLDivElement>(null);
-  const mobileMenuRef = useRef<HTMLDivElement>(null);
 
   const [isVisible, setIsVisible] = useState(true);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -23,6 +21,11 @@ const Navbar = () => {
 
   const [isClickNavigating, setIsClickNavigating] = useState(false);
   const lastScrollY = useRef(0);
+
+  // Close mobile menu on route change
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [pathname]);
 
   // --- Helper: Scroll to Section without Hash in URL ---
   const scrollToSection = (sectionId: string, e?: React.MouseEvent) => {
@@ -42,33 +45,31 @@ const Navbar = () => {
     if (isHome) {
       const element = document.getElementById(sectionId);
       if (element) {
-        const lenis = (window as any).lenis;
+        const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
         if (lenis && typeof lenis.scrollTo === "function") {
-          lenis.scrollTo(element, { offset: -60, duration: 1.2 });
+          lenis.scrollTo(element, { offset: -60, duration: 1.1 });
         } else {
-          const y = element.getBoundingClientRect().top + window.pageYOffset - 60;
+          const y = element.getBoundingClientRect().top + window.scrollY - 60;
           window.scrollTo({ top: y, behavior: "smooth" });
         }
       }
-      // Ensure URL stays clean without #
       if (window.location.hash) {
         window.history.replaceState(null, "", window.location.pathname);
       }
     } else {
-      // Cross-page navigation from /blog or other pages
       sessionStorage.setItem("webier_scroll_target", sectionId);
       router.push("/");
     }
   };
 
-  // --- 1. Scroll Direction Logic ---
+  // --- 1. Scroll Direction Logic (keep navbar visible while mobile menu is open) ---
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
       const isScrollingDown = currentScrollY > lastScrollY.current;
       const scrollDifference = Math.abs(currentScrollY - lastScrollY.current);
 
-      if (isClickNavigating) {
+      if (isClickNavigating || isMobileMenuOpen) {
         setIsVisible(true);
         lastScrollY.current = currentScrollY;
         return;
@@ -77,7 +78,6 @@ const Navbar = () => {
       if (isScrollingDown) {
         if (currentScrollY > 60 && scrollDifference > 12) {
           setIsVisible((prev) => (prev ? false : prev));
-          setIsMobileMenuOpen(false);
         }
       } else {
         if (scrollDifference > 6) {
@@ -90,16 +90,15 @@ const Navbar = () => {
 
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [isClickNavigating]);
+  }, [isClickNavigating, isMobileMenuOpen]);
 
   // --- 2. Active Section Observer ---
   useEffect(() => {
     if (!isHome) return;
 
-    // Add 'hero' and 'contact' manually as they aren't in navLinks
     const sections = [
       "hero",
-      ...navLinks.filter(l => l.toLowerCase() !== "blog").map((link) => link.toLowerCase()),
+      ...navLinks.filter((l) => l.toLowerCase() !== "blog").map((link) => link.toLowerCase()),
       "contact",
     ];
 
@@ -131,27 +130,14 @@ const Navbar = () => {
     });
   }, [isVisible]);
 
-  // --- 4. Mobile Menu Animation ---
+  // --- 4. Close Mobile Menu on Escape ---
   useEffect(() => {
-    if (!mobileMenuRef.current) return;
-
-    if (isMobileMenuOpen) {
-      gsap.to(mobileMenuRef.current, {
-        autoAlpha: 1,
-        y: 0,
-        scale: 1,
-        duration: 0.4,
-        ease: "back.out(1.7)",
-      });
-    } else {
-      gsap.to(mobileMenuRef.current, {
-        autoAlpha: 0,
-        y: -10,
-        scale: 0.95,
-        duration: 0.3,
-        ease: "power2.in",
-      });
-    }
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, [isMobileMenuOpen]);
 
   // --- 5. Spotlight Logic ---
@@ -176,52 +162,94 @@ const Navbar = () => {
   };
 
   return (
-    <div className="fixed top-6 left-0 w-full flex flex-col items-center z-[9999] pointer-events-none px-4">
-      {/* --- Main Navbar Pill --- */}
-      <nav
-        ref={navRef}
-        className="pointer-events-auto relative bg-white/90 backdrop-blur-xl border border-white/40 shadow-xl shadow-black/5 rounded-full px-4 py-2 md:px-2 md:py-2 flex items-center justify-between md:justify-center md:gap-2 w-full md:w-auto max-w-[500px] md:max-w-none transition-all duration-300 z-50"
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        aria-label="Main Navigation"
-      >
-        {/* Spotlight Effect */}
+    <>
+      {/* Backdrop Scrim when Mobile Menu is Open */}
+      {isMobileMenuOpen && (
         <div
-          ref={spotlightRef}
-          className="absolute top-1/2 left-0 w-16 h-16 bg-[#3533cd]/20 rounded-full blur-xl -translate-y-1/2 -translate-x-1/2 pointer-events-none opacity-0 hidden md:block"
+          className="md:hidden fixed inset-0 bg-black/25 backdrop-blur-xs z-[9990] transition-opacity duration-300"
+          onClick={() => setIsMobileMenuOpen(false)}
+          aria-hidden="true"
         />
+      )}
 
-        {/* Logo */}
-        <a
-          href="/"
-          onClick={(e) => scrollToSection("hero", e)}
-          className="pl-2 md:pl-6 pr-6 relative z-10 group/logo cursor-pointer"
-          aria-label="Webier Home"
+      <div className="fixed top-5 md:top-6 left-0 w-full flex flex-col items-center z-[9999] pointer-events-none px-4">
+        {/* --- Main Navbar Pill --- */}
+        <nav
+          ref={navRef}
+          className="pointer-events-auto relative bg-white/90 backdrop-blur-xl border border-black/10 md:border-white/40 shadow-xl shadow-black/5 rounded-full px-3 py-2 md:px-2 md:py-2 flex items-center justify-between md:justify-center md:gap-2 w-full md:w-auto max-w-[480px] md:max-w-none transition-all duration-300 z-50"
+          onMouseMove={handleMouseMove}
+          onMouseLeave={handleMouseLeave}
+          aria-label="Main Navigation"
         >
-          <span className="font-display font-black text-2xl tracking-tighter text-[#3533CD]">
-            W
-            <span className="text-[#FFC947] inline-block transition-transform duration-500 group-hover/logo:rotate-[360deg]">
-              .
+          {/* Spotlight Effect */}
+          <div
+            ref={spotlightRef}
+            className="absolute top-1/2 left-0 w-16 h-16 bg-[#3533cd]/20 rounded-full blur-xl -translate-y-1/2 -translate-x-1/2 pointer-events-none opacity-0 hidden md:block"
+          />
+
+          {/* Logo */}
+          <a
+            href="/"
+            onClick={(e) => scrollToSection("hero", e)}
+            className="pl-3 md:pl-6 pr-4 md:pr-6 relative z-10 group/logo cursor-pointer flex items-center gap-2"
+            aria-label="Webier Home"
+          >
+            <span className="font-display font-black text-2xl tracking-tighter text-[#3533CD]">
+              W
+              <span className="text-[#FFC947] inline-block transition-transform duration-500 group-hover/logo:rotate-[360deg]">
+                .
+              </span>
             </span>
-          </span>
-        </a>
+          </a>
 
-        {/* Desktop Menu */}
-        <ul className="hidden md:flex items-center gap-1">
-          {navLinks.map((item) => {
-            const isBlogLink = item.toLowerCase() === "blog";
-            const sectionId = item.toLowerCase();
-            const isActive = isBlogLink 
-              ? pathname.startsWith("/blog")
-              : (isHome && activeSection === sectionId);
+          {/* Desktop Menu */}
+          <ul className="hidden md:flex items-center gap-1">
+            {navLinks.map((item) => {
+              const isBlogLink = item.toLowerCase() === "blog";
+              const sectionId = item.toLowerCase();
+              const isActive = isBlogLink
+                ? pathname.startsWith("/blog")
+                : isHome && activeSection === sectionId;
 
-            if (isBlogLink) {
+              if (isBlogLink) {
+                return (
+                  <MagneticItem key={item}>
+                    <Link
+                      href="/blog"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                      className="relative px-5 py-3 rounded-full overflow-hidden group/btn block"
+                    >
+                      <span className="absolute inset-0 bg-[#3533cd] translate-y-[101%] group-hover/btn:translate-y-0 transition-transform duration-500 rounded-full z-0"></span>
+                      <div className="relative z-10 flex flex-col h-[20px] overflow-hidden">
+                        <span
+                          className={`block text-xs font-bold uppercase tracking-widest group-hover/btn:-translate-y-full transition-transform duration-500 h-[20px] flex items-center justify-center ${
+                            isActive ? "text-[#3533cd]" : "text-black"
+                          }`}
+                        >
+                          {item}
+                        </span>
+                        <span className="block text-sm font-serif italic text-white group-hover/btn:-translate-y-full transition-transform duration-500 absolute top-full left-0 w-full h-[20px] flex items-center justify-center">
+                          {item}
+                        </span>
+                      </div>
+                      <span
+                        className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#3533cd] rounded-full transition-all duration-300 ${
+                          isActive
+                            ? "opacity-100 scale-100"
+                            : "opacity-0 scale-0 group-hover/btn:opacity-0"
+                        }`}
+                      ></span>
+                    </Link>
+                  </MagneticItem>
+                );
+              }
+
               return (
                 <MagneticItem key={item}>
-                  <Link
-                    href="/blog"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="relative px-5 py-3 rounded-full overflow-hidden group/btn block"
+                  <a
+                    href={`/#${sectionId}`}
+                    onClick={(e) => scrollToSection(sectionId, e)}
+                    className="relative px-5 py-3 rounded-full overflow-hidden group/btn block cursor-pointer"
                   >
                     <span className="absolute inset-0 bg-[#3533cd] translate-y-[101%] group-hover/btn:translate-y-0 transition-transform duration-500 rounded-full z-0"></span>
                     <div className="relative z-10 flex flex-col h-[20px] overflow-hidden">
@@ -243,151 +271,180 @@ const Navbar = () => {
                           : "opacity-0 scale-0 group-hover/btn:opacity-0"
                       }`}
                     ></span>
-                  </Link>
+                  </a>
                 </MagneticItem>
               );
-            }
+            })}
+          </ul>
 
-            return (
-              <MagneticItem key={item}>
-                <a
-                  href={isHome ? "/" : `/#${sectionId}`}
-                  onClick={(e) => scrollToSection(sectionId, e)}
-                  className="relative px-5 py-3 rounded-full overflow-hidden group/btn block cursor-pointer"
-                >
-                  <span className="absolute inset-0 bg-[#3533cd] translate-y-[101%] group-hover/btn:translate-y-0 transition-transform duration-500 rounded-full z-0"></span>
-                  <div className="relative z-10 flex flex-col h-[20px] overflow-hidden">
+          {/* Desktop CTA */}
+          <div className="pl-4 pr-2 hidden md:block">
+            <a
+              href="/#contact"
+              onClick={(e) => scrollToSection("contact", e)}
+              className="block relative overflow-hidden bg-black text-white px-6 py-2.5 rounded-full text-[10px] uppercase font-bold tracking-widest group hover:shadow-lg transition-all cursor-pointer"
+            >
+              <span className="relative z-10 group-hover:text-[#3533cd] transition-colors">
+                Let's Talk
+              </span>
+              <div className="absolute inset-0 bg-white translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300"></div>
+            </a>
+          </div>
+
+          {/* Mobile Controls: Quick CTA + Kinetic Pill Hamburger */}
+          <div className="flex md:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={(e) => scrollToSection("contact", e)}
+              className="px-4 py-2 rounded-full bg-black text-white text-[10px] font-mono font-bold uppercase tracking-widest hover:bg-[#3533CD] transition-colors cursor-pointer"
+            >
+              Let's Talk
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsMobileMenuOpen((prev) => !prev)}
+              aria-label={isMobileMenuOpen ? "Close Menu" : "Open Menu"}
+              aria-expanded={isMobileMenuOpen}
+              aria-controls="mobile-nav-drawer"
+              className="relative z-50 w-10 h-10 flex items-center justify-center cursor-pointer"
+            >
+              <div className="relative w-5 h-3.5 flex flex-col justify-between items-center">
+                <span
+                  className={`block h-[2px] rounded-full transition-all duration-300 origin-center ${
+                    isMobileMenuOpen
+                      ? "w-5 bg-[#3533CD] translate-y-[6px] rotate-45"
+                      : "w-5 bg-black"
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] rounded-full transition-all duration-300 ${
+                    isMobileMenuOpen
+                      ? "w-0 opacity-0"
+                      : "w-3 self-end bg-[#3533CD]"
+                  }`}
+                />
+                <span
+                  className={`block h-[2px] rounded-full transition-all duration-300 origin-center ${
+                    isMobileMenuOpen
+                      ? "w-5 bg-[#3533CD] -translate-y-[6px] -rotate-45"
+                      : "w-5 bg-black"
+                  }`}
+                />
+              </div>
+            </button>
+          </div>
+        </nav>
+
+        {/* --- Mobile Editorial Menu Drawer (Matches Webier Aesthetic) --- */}
+        <div
+          id="mobile-nav-drawer"
+          aria-hidden={!isMobileMenuOpen}
+          className={`md:hidden relative z-[60] mt-3 w-full max-w-[480px] rounded-[28px] bg-[#fcfcfc]/95 backdrop-blur-2xl border border-black/10 shadow-[0_28px_65px_-15px_rgba(53,51,205,0.22)] overflow-hidden origin-top transition-all duration-300 ${
+            isMobileMenuOpen
+              ? "pointer-events-auto opacity-100 translate-y-0 scale-100 visible"
+              : "pointer-events-none opacity-0 -translate-y-2 scale-95 invisible"
+          }`}
+        >
+          {/* Nav Links */}
+          <div className="flex flex-col p-3 pt-4 gap-1">
+            {navLinks.map((link, idx) => {
+              const isBlogLink = link.toLowerCase() === "blog";
+              const sectionId = link.toLowerCase();
+              const isActive = isBlogLink
+                ? pathname.startsWith("/blog")
+                : isHome && activeSection === sectionId;
+              const num = String(idx + 1).padStart(2, "0");
+
+              if (isBlogLink) {
+                return (
+                  <Link
+                    key={link}
+                    href="/blog"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`group flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-200 ${
+                      isActive
+                        ? "bg-[#3533CD]/8 text-[#3533CD]"
+                        : "hover:bg-black/[0.04] text-black"
+                    }`}
+                  >
+                    <div className="flex items-center gap-4">
+                      <span className="font-mono text-[10px] tracking-widest text-black/35 group-hover:text-[#3533CD]">
+                        {num}
+                      </span>
+                      <span className="font-display text-xl font-black uppercase tracking-tight">
+                        {link}
+                      </span>
+                    </div>
                     <span
-                      className={`block text-xs font-bold uppercase tracking-widest group-hover/btn:-translate-y-full transition-transform duration-500 h-[20px] flex items-center justify-center ${
-                        isActive ? "text-[#3533cd]" : "text-black"
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
+                        isActive
+                          ? "bg-[#3533CD] text-white"
+                          : "bg-black/5 text-black/50 group-hover:bg-[#3533CD] group-hover:text-white"
                       }`}
                     >
-                      {item}
+                      <ArrowUpRight size={15} />
                     </span>
-                    <span className="block text-sm font-serif italic text-white group-hover/btn:-translate-y-full transition-transform duration-500 absolute top-full left-0 w-full h-[20px] flex items-center justify-center">
-                      {item}
+                  </Link>
+                );
+              }
+
+              return (
+                <button
+                  key={link}
+                  type="button"
+                  onClick={(e) => scrollToSection(sectionId, e)}
+                  className={`w-full text-left group flex items-center justify-between px-4 py-3.5 rounded-2xl transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? "bg-[#3533CD]/8 text-[#3533CD]"
+                      : "hover:bg-black/[0.04] text-black"
+                  }`}
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="font-mono text-[10px] tracking-widest text-black/35 group-hover:text-[#3533CD]">
+                      {num}
+                    </span>
+                    <span className="font-display text-xl font-black uppercase tracking-tight">
+                      {link}
                     </span>
                   </div>
                   <span
-                    className={`absolute bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#3533cd] rounded-full transition-all duration-300 ${
+                    className={`w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 ${
                       isActive
-                        ? "opacity-100 scale-100"
-                        : "opacity-0 scale-0 group-hover/btn:opacity-0"
-                    }`}
-                  ></span>
-                </a>
-              </MagneticItem>
-            );
-          })}
-        </ul>
-
-        {/* Desktop CTA */}
-        <div className="pl-4 pr-2 hidden md:block">
-          <a
-            href={isHome ? "/" : "/#contact"}
-            onClick={(e) => scrollToSection("contact", e)}
-            className="block relative overflow-hidden bg-black text-white px-6 py-2.5 rounded-full text-[10px] uppercase font-bold tracking-widest group hover:shadow-lg transition-all cursor-pointer"
-          >
-            <span className="relative z-10 group-hover:text-[#3533cd] transition-colors">
-              Let's Talk
-            </span>
-            <div className="absolute inset-0 bg-white translate-y-[101%] group-hover:translate-y-0 transition-transform duration-300"></div>
-          </a>
-        </div>
-
-        {/* Hamburger Icon */}
-        <button
-          className="md:hidden relative z-50 p-2 w-10 h-10 flex flex-col justify-center gap-1.5 group cursor-pointer"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          aria-label="Toggle Menu"
-          aria-expanded={isMobileMenuOpen}
-        >
-          <span
-            className={`w-5 h-0.5 bg-black rounded-full transition-all duration-300 ${
-              isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
-            }`}
-          ></span>
-          <span
-            className={`w-5 h-0.5 bg-black rounded-full transition-all duration-300 ${
-              isMobileMenuOpen ? "opacity-0" : ""
-            }`}
-          ></span>
-          <span
-            className={`w-5 h-0.5 bg-black rounded-full transition-all duration-300 ${
-              isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
-            }`}
-          ></span>
-        </button>
-      </nav>
-
-      {/* --- Mobile Menu --- */}
-      <div
-        ref={mobileMenuRef}
-        className="md:hidden pointer-events-auto absolute top-full mt-2 w-[90%] max-w-[300px] bg-white rounded-2xl shadow-2xl shadow-black/10 border border-black/5 overflow-hidden opacity-0 invisible origin-top"
-      >
-        <div className="flex flex-col p-2">
-          {navLinks.map((link) => {
-            const isBlogLink = link.toLowerCase() === "blog";
-            const sectionId = link.toLowerCase();
-            const isActive = isBlogLink 
-              ? pathname.startsWith("/blog")
-              : (isHome && activeSection === sectionId);
-
-            if (isBlogLink) {
-              return (
-                <Link
-                  key={link}
-                  href="/blog"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="group flex items-center justify-between px-4 py-3 rounded-xl hover:bg-gray-50 transition-colors duration-200"
-                >
-                  <span
-                    className={`text-sm font-bold uppercase tracking-wider ${
-                      isActive ? "text-[#3533cd]" : "text-gray-800"
+                        ? "bg-[#3533CD] text-white"
+                        : "bg-black/5 text-black/50 group-hover:bg-[#3533CD] group-hover:text-white"
                     }`}
                   >
-                    {link}
+                    <ArrowUpRight size={15} />
                   </span>
-                  <span className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 text-[#3533cd] text-lg">
-                    →
-                  </span>
-                </Link>
+                </button>
               );
-            }
+            })}
+          </div>
 
-            return (
-              <a
-                key={link}
-                href={isHome ? "/" : `/#${sectionId}`}
-                onClick={(e) => scrollToSection(sectionId, e)}
-                className="group flex items-center justify-between px-4 py-3 rounded-xl hover:bg-gray-50 transition-colors duration-200 cursor-pointer"
-              >
-                <span
-                  className={`text-sm font-bold uppercase tracking-wider ${
-                    isActive ? "text-[#3533cd]" : "text-gray-800"
-                  }`}
-                >
-                  {link}
-                </span>
-                <span className="opacity-0 group-hover:opacity-100 -translate-x-2 group-hover:translate-x-0 transition-all duration-300 text-[#3533cd] text-lg">
-                  →
-                </span>
-              </a>
-            );
-          })}
-
-          <div className="h-[1px] bg-gray-100 w-full my-1"></div>
-
-          <a
-            href={isHome ? "/" : "/#contact"}
-            onClick={(e) => scrollToSection("contact", e)}
-            className="block text-center w-full mt-1 bg-black text-white px-4 py-3 rounded-xl text-xs uppercase font-bold tracking-widest hover:bg-[#3533cd] transition-colors duration-300 cursor-pointer"
-          >
-            Let's Talk
-          </a>
+          {/* Drawer Footer CTA */}
+          <div className="p-4 pt-2 bg-[#f6f6fa]/80 border-t border-black/5">
+            <button
+              type="button"
+              onClick={(e) => scrollToSection("contact", e)}
+              className="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-[#3533CD] hover:bg-black text-white transition-colors duration-300 shadow-lg shadow-[#3533CD]/20 cursor-pointer"
+            >
+              <div className="text-left">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-white/70">
+                  Free US Site &amp; SEO Audit
+                </p>
+                <p className="font-display text-base font-black uppercase tracking-wide">
+                  Start a Project
+                </p>
+              </div>
+              <span className="w-9 h-9 rounded-full bg-white text-[#3533CD] flex items-center justify-center">
+                <ArrowUpRight size={16} />
+              </span>
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

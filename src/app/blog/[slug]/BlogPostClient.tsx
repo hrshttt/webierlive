@@ -125,7 +125,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               </span>
             </div>
 
-            <h1 className="post-title font-display font-black text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.05] tracking-tight text-black mb-8">
+            <h1 className="post-title font-helvetica font-bold text-4xl sm:text-5xl md:text-6xl lg:text-7xl leading-[1.08] tracking-tight text-black mb-8">
               {post.title}
             </h1>
 
@@ -207,8 +207,8 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                 case "heading":
                   const Tag = item.level === 3 ? "h3" : "h2";
                   const classes = item.level === 3 
-                    ? "font-display font-bold text-2xl md:text-3xl text-black mt-12 mb-4 tracking-tight"
-                    : "font-display font-black text-3xl md:text-4xl text-black mt-16 mb-6 tracking-tight border-b border-black/5 pb-2";
+                    ? "font-helvetica font-bold text-2xl md:text-3xl text-black mt-12 mb-4 tracking-tight"
+                    : "font-helvetica font-bold text-3xl md:text-4xl text-black mt-16 mb-6 tracking-tight border-b border-black/5 pb-2";
                   return (
                     <Tag key={index} className={classes}>
                       {item.text}
@@ -310,7 +310,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
                           {p.category}
                         </span>
 
-                        <h4 className="font-display font-bold text-lg leading-[1.1] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-2">
+                        <h4 className="font-helvetica font-bold tracking-tight text-lg leading-[1.2] text-black group-hover:text-[#3533cd] transition-colors duration-300 mb-2">
                           {p.title}
                         </h4>
 

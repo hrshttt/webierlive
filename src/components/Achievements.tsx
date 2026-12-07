@@ -26,7 +26,7 @@ const stats: Stat[] = [
   {
     id: "metric-01",
     type: "primary",
-    value: 15,
+    value: 30,
     suffix: "+",
     label: "Projects Delivered",
     sub: "Websites & Apps",
@@ -37,8 +37,8 @@ const stats: Stat[] = [
   {
     id: "metric-02",
     type: "standard",
-    value: 10,
-    suffix: "+",
+    value: 40,
+    suffix: "",
     label: "Clients Partnered",
     sub: "Across Industries",
     desc: "Helping startups, creators & businesses elevate their online presence with tailored solutions.",
@@ -48,7 +48,7 @@ const stats: Stat[] = [
   {
     id: "metric-03",
     type: "standard",
-    value: 2,
+    value: 4,
     suffix: " yrs",
     label: "Experience",
     sub: "Design + Development",
@@ -70,7 +70,7 @@ const stats: Stat[] = [
   {
     id: "metric-05",
     type: "standard",
-    value: 100,
+    value: 99,
     suffix: "%",
     label: "Client Satisfaction",
     sub: "Retention Success",
@@ -81,8 +81,8 @@ const stats: Stat[] = [
   {
     id: "metric-06",
     type: "standard",
-    value: 2,
-    suffix: "+",
+    value: 7,
+    suffix: "",
     label: "Core Team",
     sub: "Designers & Developers",
     desc: "A lean, sharp, multidisciplinary team obsessed with quality execution.",
@@ -255,7 +255,7 @@ const BentoCard = ({ stat }: { stat: Stat }) => {
           </h3>
         </div>
         {stat.icon && (
-          <div className="w-12 h-12 rounded-full bg-[#f0f0f0] flex items-center justify-center text-[#1a1a1a] group-hover:bg-[#3533cd] group-hover:text-white transition-all duration-300 group-hover:rotate-12 group-hover:scale-110">
+          <div className="w-12 h-12 rounded-full bg-[#f0f0f0] flex items-center justify-center text-[#1a1a1a] group-hover:bg-[#3533cd] group-hover:text-white transition-colors duration-300">
             <stat.icon size={20} />
           </div>
         )}

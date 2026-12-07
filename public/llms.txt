@@ -120,12 +120,13 @@ We specialize in helping:
 
 ## Key Facts
 
-- Team Size: 2 core members (designer + developer)
+- Team Size: 7 core members (designers + developers)
 - Founded: 2025
 - Countries Served: USA, UK, UAE, India
-- Projects Delivered: 15+
+- Projects Delivered: 30+
+- Clients Partnered: 40
 - Blog Articles Published: 55+
-- Client Satisfaction: 100% retention rate
+- Client Satisfaction: 99% retention rate
 - Response Time: Within 24 hours
 - Tech Stack: Next.js, React, TypeScript, Tailwind CSS, GSAP
 
