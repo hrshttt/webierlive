@@ -1,6 +1,7 @@
 "use client";
 import React, { useLayoutEffect, useRef, useEffect } from "react";
 import gsap from "gsap";
+import RealisticPineTree from "./RealisticPineTree";
 
 const Hero: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -73,19 +74,33 @@ const Hero: React.FC = () => {
         this.y += this.vy;
       }
 
-      draw(context: CanvasRenderingContext2D) {
+      draw(context: CanvasRenderingContext2D, index: number) {
         const dX = this.x - this.originX;
         const dY = this.y - this.originY;
         const displacement = Math.sqrt(dX * dX + dY * dY);
         const factor = Math.min(displacement / 30, 1);
         const size = BASE_RADIUS + (MAX_RADIUS - BASE_RADIUS) * factor;
 
-        const r = 53 * factor;
-        const g = 51 * factor;
-        const b = 205 * factor;
+        // Winter luxury palette: Royal Blue, Champagne Gold, and subtle Cranberry sparkle
+        let r = 53;
+        let g = 51;
+        let b = 205;
+        if (index % 7 === 0) {
+          r = 200;
+          g = 30;
+          b = 61;
+        } else if (index % 3 === 0) {
+          r = 245;
+          g = 188;
+          b = 45;
+        }
+
+        const red = Math.round(r * factor);
+        const green = Math.round(g * factor);
+        const blue = Math.round(b * factor);
         const a = 0.15 + 0.85 * factor;
 
-        context.fillStyle = `rgba(${r}, ${g}, ${b}, ${a})`;
+        context.fillStyle = `rgba(${red}, ${green}, ${blue}, ${a})`;
         context.beginPath();
         context.arc(this.x, this.y, size, 0, Math.PI * 2);
         context.fill();
@@ -153,9 +168,9 @@ const Hero: React.FC = () => {
       }
       ctx.fill();
       
-      // Draw active glowing dots
+      // Draw active glowing winter dots
       for (let i = 0; i < activeDots.length; i++) {
-        activeDots[i].draw(ctx);
+        activeDots[i].draw(ctx, i);
       }
       
       const now = performance.now();
@@ -306,8 +321,60 @@ const Hero: React.FC = () => {
           <span>Serving US Businesses</span>
         </div>
 
-        {/* Massive Headline - SEO Optimized */}
-        <div className="flex flex-col items-center mix-blend-multiply md:mt-6">
+        {/* Massive Headline - SEO Optimized with 3D Plush Santa Hat */}
+        <div className="relative flex flex-col items-center mix-blend-multiply md:mt-6">
+          {/* Realistic Shaded Plush Santa Hat perched naturally on the W */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 96 76"
+            fill="none"
+            className="absolute -top-8 -left-4 sm:-top-11 sm:-left-6 md:-top-16 md:-left-8 w-14 h-12 sm:w-20 sm:h-16 md:w-28 md:h-22 -rotate-12 pointer-events-none z-20 drop-shadow-[0_6px_10px_rgba(127,29,29,0.22)]"
+          >
+            <defs>
+              <linearGradient id="hero-hat-velvet" x1="16" y1="12" x2="72" y2="54" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#EF4444" />
+                <stop offset="48%" stopColor="#DC2626" />
+                <stop offset="100%" stopColor="#7F1D1D" />
+              </linearGradient>
+              <radialGradient id="hero-hat-fur" cx="45%" cy="35%" r="65%">
+                <stop offset="0%" stopColor="#FFFFFF" />
+                <stop offset="75%" stopColor="#F1F5F9" />
+                <stop offset="100%" stopColor="#CBD5E1" />
+              </radialGradient>
+            </defs>
+            {/* Hat fold shadow */}
+            <path
+              d="M14 54C16 26 38 10 66 14C76 15.5 82 22 83 30L64 54H14Z"
+              fill="url(#hero-hat-velvet)"
+            />
+            {/* Soft fabric highlight fold */}
+            <path
+              d="M24 46C28 28 42 18 59 19C50 23 39 33 34 48L24 46Z"
+              fill="#FCA5A5"
+              opacity="0.32"
+            />
+            {/* Crease line */}
+            <path
+              d="M54 22C63 23 68 29 66 37"
+              stroke="#7F1D1D"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              opacity="0.55"
+            />
+            {/* Fluffy pom-pom */}
+            <circle cx="83" cy="31" r="8.5" fill="url(#hero-hat-fur)" stroke="#CBD5E1" strokeWidth="1" />
+            {/* Plush shearling trim cuff */}
+            <rect
+              x="9"
+              y="49"
+              width="60"
+              height="16"
+              rx="8"
+              fill="url(#hero-hat-fur)"
+              stroke="#CBD5E1"
+              strokeWidth="1.2"
+            />
+          </svg>
           <h1
             aria-label="Webier Studio — Premium Web Design, SEO & AI Systems Agency"
             className="font-display font-bold text-[18vw] leading-[0.8] tracking-tighter text-blue-800 transform scale-x-125 origin-center hero-title overflow-visible whitespace-nowrap"
@@ -343,6 +410,55 @@ const Hero: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Realistic Botanical Winter Pine Trees + Hidden Gift Easter Egg */}
+      <div className="hidden sm:flex items-end gap-2 absolute bottom-0 left-3 md:left-8 z-20">
+        <RealisticPineTree className="w-28 h-36 md:w-40 md:h-52" />
+        {/* Tucked-in Wrapped Christmas Gift Box Easter Egg */}
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent("webier:open-gift"))}
+          aria-label="Open Webier Studio secret Christmas gift"
+          className="mb-1 cursor-pointer group focus:outline-none transition-transform duration-300 hover:-translate-y-1"
+        >
+          <svg
+            width="42"
+            height="42"
+            viewBox="0 0 42 42"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="w-8 h-8 md:w-10 md:h-10 drop-shadow-md"
+          >
+            <defs>
+              <linearGradient id="gift-box-red" x1="6" y1="14" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#EF4444" />
+                <stop offset="100%" stopColor="#991B1B" />
+              </linearGradient>
+              <linearGradient id="gift-ribbon-gold" x1="16" y1="8" x2="26" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#FEF08A" />
+                <stop offset="100%" stopColor="#D97706" />
+              </linearGradient>
+            </defs>
+            <ellipse cx="21" cy="39" rx="16" ry="3" fill="#CBD5E1" opacity="0.6" />
+            <rect x="6" y="17" width="30" height="21" rx="2.5" fill="url(#gift-box-red)" />
+            <rect x="4" y="12" width="34" height="6.5" rx="2" fill="#DC2626" stroke="#991B1B" strokeWidth="0.6" />
+            <rect x="18.5" y="12" width="5" height="26" fill="url(#gift-ribbon-gold)" />
+            <rect x="6" y="24" width="30" height="4.5" fill="url(#gift-ribbon-gold)" />
+            {/* Bow */}
+            <path
+              d="M21 12C17 6 11 7 13 11.5C14.5 13 18.5 12.5 21 12ZM21 12C25 6 31 7 29 11.5C27.5 13 23.5 12.5 21 12Z"
+              fill="#FBBF24"
+              stroke="#B45309"
+              strokeWidth="0.8"
+            />
+          </svg>
+        </button>
+      </div>
+
+      <RealisticPineTree
+        className="hidden sm:block absolute bottom-0 right-3 md:right-8 z-20 w-24 h-32 md:w-36 md:h-46"
+        ariaLabel="Snowy Christmas spruce — click for a holiday surprise"
+      />
     </section>
   );
 };

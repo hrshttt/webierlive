@@ -90,7 +90,9 @@ const ContactForm = () => {
       </div>
 
       <div className="flex flex-col gap-2">
-        <label htmlFor="contact-message" className="font-mono text-xs uppercase tracking-widest text-black/60">Message</label>
+        <div className="flex items-center justify-between">
+          <label htmlFor="contact-message" className="font-mono text-xs uppercase tracking-widest text-black/60">Message</label>
+        </div>
         <textarea id="contact-message" required name="message" rows={4} className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
       </div>
 
@@ -128,9 +130,9 @@ const Contact = () => {
       <div className="relative z-10 w-full max-w-[1600px] mx-auto flex-1 flex flex-col justify-center items-center text-center">
         {/* Animated Badge */}
         <div className="mb-8 overflow-hidden">
-          <div className="flex items-center gap-2 px-4 py-2 rounded-md border border-black/10 bg-white/50 backdrop-blur-sm animate-fade-in-up">
+          <div className="flex items-center gap-2 px-4 py-2 rounded-md border border-black/10 bg-white/60 backdrop-blur-sm animate-fade-in-up">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3533cd] opacity-75"></span>
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C81E3D] opacity-75"></span>
               <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FFC947]"></span>
             </span>
             <span className="font-mono text-xs uppercase tracking-widest text-black/60">

@@ -2,6 +2,7 @@
 import React, { useRef, useState } from "react";
 import { Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
+import RealisticPineTree from "./RealisticPineTree";
 
 /* -----------------------------------------------
    TYPE DEFINITIONS
@@ -46,9 +47,16 @@ const Footer = () => {
           {[...Array(10)].map((_, i) => (
             <div key={i} className="flex items-center gap-12">
               <span className="font-display text-4xl font-bold uppercase tracking-tight text-white/90">
-                Let's Create Impact
+                {i % 2 === 0 ? "Let's Create Impact" : "Merry Christmas"}
               </span>
-              <StarIcon />
+              <button
+                type="button"
+                aria-label="Holiday surprise star"
+                onClick={() => window.dispatchEvent(new CustomEvent("webier:holiday-egg"))}
+                className="cursor-pointer hover:scale-125 transition-transform"
+              >
+                <StarIcon golden={i % 2 === 1} />
+              </button>
             </div>
           ))}
         </div>
@@ -101,22 +109,41 @@ const Footer = () => {
           </div>
         </div>
 
-        {/* SOCIAL ICONS */}
-        <div className="flex gap-6 mt-20">
-          <MagneticSocialIcon
-            icon={<Instagram size={20} />}
-            link={socialLinks.instagram}
-            label="Follow Webier Studio on Instagram"
-          />
-          <MagneticSocialIcon
-            icon={<Linkedin size={20} />}
-            link={socialLinks.linkedin}
-            label="Connect with Webier Studio on LinkedIn"
+        {/* SOCIAL ICONS + INTERACTIVE CHRISTMAS TREE */}
+        <div className="flex items-end justify-between mt-20">
+          <div className="flex gap-6">
+            <MagneticSocialIcon
+              icon={<Instagram size={20} />}
+              link={socialLinks.instagram}
+              label="Follow Webier Studio on Instagram"
+            />
+            <MagneticSocialIcon
+              icon={<Linkedin size={20} />}
+              link={socialLinks.linkedin}
+              label="Connect with Webier Studio on LinkedIn"
+            />
+          </div>
+
+          <RealisticPineTree
+            className="hidden sm:block w-24 h-32 md:w-28 md:h-36 relative z-20"
+            ariaLabel="Decorated Christmas tree — click for snow swirl and Santa sleigh"
           />
         </div>
       </div>
 
-      {/* WATERMARK */}
+      {/* WINTER SNOWDRIFT + WATERMARK */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 70"
+        preserveAspectRatio="none"
+        className="absolute bottom-0 left-0 w-full h-10 md:h-14 pointer-events-none opacity-20"
+      >
+        <path
+          d="M0,40 C240,10 480,65 720,35 C960,5 1200,55 1440,25 L1440,70 L0,70 Z"
+          fill="#FFFFFF"
+        />
+      </svg>
+
       <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full flex justify-center opacity-10 pointer-events-none select-none" aria-hidden="true">
         <div className="font-display font-black text-[22vw] tracking-tighter text-white leading-none translate-y-[20%]">
           WEBIER
@@ -201,8 +228,13 @@ const FooterColumn = ({ title, links }: FooterColumnProps) => (
    STAR ICON (STATIC)
 ----------------------------------------------- */
 
-const StarIcon = () => (
-  <svg width="24" height="24" fill="currentColor" className="text-white/50">
+const StarIcon = ({ golden = false }: { golden?: boolean }) => (
+  <svg
+    width="24"
+    height="24"
+    fill="currentColor"
+    className={golden ? "text-[#FFC947]" : "text-white/50"}
+  >
     <path d="M12 0L14.6 9.4 24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6L12 0z" />
   </svg>
 );

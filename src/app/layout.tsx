@@ -1,8 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import dynamic from "next/dynamic";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import "./globals.css";
+
+const HolidayAtmosphere = dynamic(
+  () => import("../components/HolidayAtmosphere"),
+  { ssr: false }
+);
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -380,6 +386,7 @@ export default function RootLayout({
       </head>
       <body className="bg-bg text-[#1a1a1a] min-h-screen relative font-sans selection:bg-[#3533cd] selection:text-white">
         {children}
+        <HolidayAtmosphere />
         <Analytics />
         <SpeedInsights />
         {/* ── 3rd-Party Scripts (deferred) ─────────────────────────────── */}

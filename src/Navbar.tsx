@@ -21,6 +21,23 @@ const Navbar = () => {
 
   const [isClickNavigating, setIsClickNavigating] = useState(false);
   const lastScrollY = useRef(0);
+  const logoClickTimestamps = useRef<number[]>([]);
+
+  const handleLogoClick = (e: React.MouseEvent) => {
+    const now = Date.now();
+    logoClickTimestamps.current = [
+      ...logoClickTimestamps.current.filter((t) => now - t < 2000),
+      now,
+    ];
+    if (logoClickTimestamps.current.length >= 3) {
+      logoClickTimestamps.current = [];
+      e.preventDefault();
+      e.stopPropagation();
+      window.dispatchEvent(new CustomEvent("webier:holiday-egg"));
+      return;
+    }
+    scrollToSection("hero", e);
+  };
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -187,14 +204,37 @@ const Navbar = () => {
             className="absolute top-1/2 left-0 w-16 h-16 bg-[#3533cd]/20 rounded-full blur-xl -translate-y-1/2 -translate-x-1/2 pointer-events-none opacity-0 hidden md:block"
           />
 
-          {/* Logo */}
+          {/* Logo with Shaded Plush Santa Hat + 3-Tap Easter Egg */}
           <a
             href="/"
-            onClick={(e) => scrollToSection("hero", e)}
+            onClick={handleLogoClick}
             className="pl-3 md:pl-6 pr-4 md:pr-6 relative z-10 group/logo cursor-pointer flex items-center gap-2"
             aria-label="Webier Home"
           >
-            <span className="font-display font-black text-2xl tracking-tighter text-[#3533CD]">
+            <span className="relative inline-flex items-baseline font-display font-black text-2xl tracking-tighter text-[#3533CD]">
+              <svg
+                aria-hidden="true"
+                width="22"
+                height="18"
+                viewBox="0 0 22 18"
+                fill="none"
+                className="absolute -top-3 -left-2 -rotate-12 pointer-events-none transition-transform duration-300 group-hover/logo:rotate-0 drop-shadow-sm"
+              >
+                <defs>
+                  <linearGradient id="nav-hat-velvet" x1="3" y1="2" x2="18" y2="14" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#EF4444" />
+                    <stop offset="55%" stopColor="#DC2626" />
+                    <stop offset="100%" stopColor="#7F1D1D" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M3 13C4 6 9.5 2 16 3C18.2 3.4 19.6 4.8 19.8 6.8L15 13H3Z"
+                  fill="url(#nav-hat-velvet)"
+                />
+                <path d="M5.5 11C6.5 6.8 9.8 4.4 14 4.5C11.8 5.6 9.2 7.8 8 11.5L5.5 11Z" fill="#FCA5A5" opacity="0.35" />
+                <circle cx="19.5" cy="7.2" r="2.2" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.6" />
+                <rect x="2" y="11.5" width="14" height="3.8" rx="1.9" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="0.6" />
+              </svg>
               W
               <span className="text-[#FFC947] inline-block transition-transform duration-500 group-hover/logo:rotate-[360deg]">
                 .
