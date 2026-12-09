@@ -294,7 +294,7 @@ export default function HolidayAtmosphere() {
       {festiveEnabled && (
         <div
           aria-hidden="true"
-          className="fixed top-0 inset-x-0 z-[9994] pointer-events-none h-10 overflow-visible"
+          className="fixed top-0 inset-x-0 z-[10000] pointer-events-none h-10 overflow-visible"
         >
           {/* Draped dark green-black twisted cord */}
           <svg
