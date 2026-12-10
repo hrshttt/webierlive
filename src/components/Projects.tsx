@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState, useEffect } from "react";
+import { useRef, useEffect } from "react";
 import { ArrowUpRight } from "lucide-react";
 
 const projects = [
@@ -40,95 +40,69 @@ const projects = [
 
 const ProjectVideo = ({ src, poster, title }: { src: string; poster: string; title: string }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [shouldLoad, setShouldLoad] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const isInViewRef = useRef(false);
 
-  // 1. Start loading the video slightly before it scrolls into view
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    const loadObserver = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setShouldLoad(true);
-          loadObserver.disconnect();
-        }
-      },
-      { threshold: 0, rootMargin: "400px 0px" }
-    );
-
-    loadObserver.observe(video);
-    return () => loadObserver.disconnect();
-  }, []);
-
-  // 2. Play when visible in viewport, pause when scrolled away
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-
-    const playObserver = new IntersectionObserver(
-      ([entry]) => {
-        setIsVisible(entry.isIntersecting);
-      },
-      { threshold: 0.15 }
-    );
-
-    playObserver.observe(video);
-    return () => playObserver.disconnect();
-  }, []);
-
-  // 3. Enforce muted DOM property + trigger play once src is attached & visible
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !shouldLoad) return;
-
+    // React 18 does not always emit the `muted` attribute in SSR HTML, which can block autoplay.
     video.defaultMuted = true;
     video.muted = true;
     video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
 
-    if (isVisible) {
-      const attemptPlay = () => {
-        video.muted = true;
-        const p = video.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {});
+    const safePlay = () => {
+      if (!isInViewRef.current) return;
+      video.muted = true;
+      if (video.paused) {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {});
         }
-      };
-
-      if (video.readyState >= 2) {
-        attemptPlay();
-      } else {
-        video.load();
-        attemptPlay();
       }
-    } else {
-      video.pause();
-    }
-  }, [shouldLoad, isVisible]);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          safePlay();
+        } else if (!video.paused) {
+          video.pause();
+        }
+      },
+      { threshold: 0.05, rootMargin: "250px 0px" }
+    );
+
+    observer.observe(video);
+
+    // Retry playback as soon as media data is ready or on first user gesture if browser deferred autoplay
+    video.addEventListener("loadeddata", safePlay);
+    video.addEventListener("canplay", safePlay);
+    window.addEventListener("touchstart", safePlay, { passive: true, once: true });
+    window.addEventListener("scroll", safePlay, { passive: true, once: true });
+
+    return () => {
+      observer.disconnect();
+      video.removeEventListener("loadeddata", safePlay);
+      video.removeEventListener("canplay", safePlay);
+      window.removeEventListener("touchstart", safePlay);
+      window.removeEventListener("scroll", safePlay);
+    };
+  }, []);
 
   return (
     <video
       ref={videoRef}
-      src={shouldLoad ? src : undefined}
+      src={src}
       poster={poster}
-      autoPlay={shouldLoad}
+      autoPlay
       muted
       loop
       playsInline
-      preload={shouldLoad ? "auto" : "none"}
-      onLoadedData={(e) => {
-        if (isVisible) {
-          e.currentTarget.muted = true;
-          e.currentTarget.play().catch(() => {});
-        }
-      }}
-      onCanPlay={(e) => {
-        if (isVisible && e.currentTarget.paused) {
-          e.currentTarget.muted = true;
-          e.currentTarget.play().catch(() => {});
-        }
-      }}
+      preload="auto"
       aria-label={`${title} project preview video`}
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform transform-gpu"
     />
