@@ -86,6 +86,10 @@ const Footer = () => {
               links={[
                 { label: "Work", href: "/#work" },
                 { label: "Services", href: "/#services" },
+                { label: "Web design", href: "/services/web-design" },
+                { label: "Pricing", href: "/pricing" },
+                { label: "About", href: "/about" },
+                { label: "Contact", href: "/contact" },
                 { label: "Process", href: "/#process" },
                 { label: "Impact", href: "/#impact" },
               ]}

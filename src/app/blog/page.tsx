@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import BlogListClient from "./BlogListClient";
 import { blogPosts, type BlogPostSummary } from "../../data/blogPosts";
@@ -39,19 +38,19 @@ export const metadata: Metadata = {
     "AI chatbots for lead generation",
   ],
   alternates: {
-    canonical: "https://webierstudio.com/blog",
+    canonical: "https://www.webierstudio.com/blog",
   },
   openGraph: {
     title: "Blog & Insights | Webier Studio",
     description:
       "Deep dives and expert guides on Next.js development, technical SEO, AI integrations, and conversion-focused UI/UX design.",
-    url: "https://webierstudio.com/blog",
+    url: "https://www.webierstudio.com/blog",
     siteName: "Webier Studio",
     type: "website",
     locale: "en_US",
     images: [
       {
-        url: "https://webierstudio.com/og-image.png",
+        url: "https://www.webierstudio.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "Webier Studio Blog — Web Development & SEO Insights",
@@ -63,7 +62,7 @@ export const metadata: Metadata = {
     title: "Blog & Insights | Webier Studio",
     description:
       "Expert guides on web development, SEO, UI/UX design, and AI systems from Webier Studio.",
-    images: ["https://webierstudio.com/og-image.png"],
+    images: ["https://www.webierstudio.com/og-image.png"],
   },
 };
 
@@ -73,21 +72,21 @@ export const metadata: Metadata = {
 const collectionSchema = {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://webierstudio.com/blog#collection",
+  "@id": "https://www.webierstudio.com/blog#collection",
   name: "Webier Studio Blog — Web Design, SEO & AI Insights",
   description:
     "Expert articles on web development, SEO, UI/UX design, website performance, Next.js, and digital strategy for businesses.",
-  url: "https://webierstudio.com/blog",
+  url: "https://www.webierstudio.com/blog",
   isPartOf: {
     "@type": "WebSite",
-    "@id": "https://webierstudio.com/#website",
+    "@id": "https://www.webierstudio.com/#website",
     name: "Webier Studio",
   },
   publisher: {
     "@type": "Organization",
-    "@id": "https://webierstudio.com/#organization",
+    "@id": "https://www.webierstudio.com/#organization",
     name: "Webier Studio",
-    logo: "https://webierstudio.com/webierLogo.webp",
+    logo: "https://www.webierstudio.com/webierLogo.webp",
   },
   mainEntity: {
     "@type": "ItemList",
@@ -95,7 +94,7 @@ const collectionSchema = {
     itemListElement: blogPosts.map((post, index) => ({
       "@type": "ListItem",
       position: index + 1,
-      url: `https://webierstudio.com/blog/${post.slug}`,
+      url: `https://www.webierstudio.com/blog/${post.slug}`,
       name: post.title,
       description: post.excerpt,
     })),
@@ -110,13 +109,13 @@ const breadcrumbSchema = {
       "@type": "ListItem",
       position: 1,
       name: "Home",
-      item: "https://webierstudio.com",
+      item: "https://www.webierstudio.com",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Blog",
-      item: "https://webierstudio.com/blog",
+      item: "https://www.webierstudio.com/blog",
     },
   ],
 };
@@ -141,9 +140,7 @@ export default function BlogPage() {
           __html: JSON.stringify(breadcrumbSchema),
         }}
       />
-      <Suspense fallback={<div className="min-h-screen bg-[#f6f6fa]" />}>
         <BlogListClient posts={postSummaries} />
-      </Suspense>
     </>
   );
 }

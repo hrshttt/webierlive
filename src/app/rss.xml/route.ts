@@ -1,7 +1,7 @@
 import { blogPosts } from "../../data/blogPosts";
 
 export async function GET() {
-  const siteUrl = "https://webierstudio.com";
+  const siteUrl = "https://www.webierstudio.com";
 
   const escapeXml = (unsafe: string) => {
     return unsafe

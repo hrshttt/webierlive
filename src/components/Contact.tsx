@@ -28,7 +28,7 @@ const SocialLink = ({ href, icon, label }: SocialLinkProps) => (
 );
 
 // --- Form Component ---
-const ContactForm = () => {
+export const ContactForm = ({ audit = false }: { audit?: boolean }) => {
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -36,6 +36,10 @@ const ContactForm = () => {
     setStatus('loading');
 
     const formData = new FormData(e.currentTarget);
+    if (audit) {
+      formData.set("service", "Free website audit");
+      formData.set("message", [formData.get("website"), formData.get("message")].join("\n"));
+    }
     const data = Object.fromEntries(formData);
 
     try {
@@ -45,10 +49,16 @@ const ContactForm = () => {
         body: JSON.stringify(data),
       });
 
-      setStatus(res.ok ? 'success' : 'error');
+      if (!res.ok || !(await res.json()).success) throw new Error('Inquiry failed');
+      setStatus('success');
     } catch {
-      setStatus('error');
+      setStatus("error");
+      return;
     }
+
+    // Analytics must not change the status of an accepted inquiry.
+    const analytics = window as Window & { gtag?: (...args: unknown[]) => void };
+    analytics.gtag?.('event', audit ? 'audit_request' : 'generate_lead', { form_name: audit ? 'audit' : 'project' });
   }
 
   return (
@@ -64,6 +74,11 @@ const ContactForm = () => {
         </div>
       </div>
       
+      {audit ? (
+        <label className="flex flex-col gap-2">Website URL
+          <input required type="url" name="website" placeholder="https://example.com" className="border-b py-3" />
+        </label>
+      ) : (
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div className="flex flex-col gap-2">
           <label htmlFor="contact-service" className="font-mono text-xs uppercase tracking-widest text-black/60">Service Interested In</label>
@@ -88,19 +103,20 @@ const ContactForm = () => {
           </select>
         </div>
       </div>
+      )}
 
       <div className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
-          <label htmlFor="contact-message" className="font-mono text-xs uppercase tracking-widest text-black/60">Message</label>
+          <label htmlFor="contact-message" className="font-mono text-xs uppercase tracking-widest text-black/60">{audit ? "What should we check? (optional)" : "Message"}</label>
         </div>
-        <textarea id="contact-message" required name="message" rows={4} className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
+        <textarea id="contact-message" required={!audit} name="message" rows={4} className="border-b border-black/20 bg-transparent py-3 text-lg focus:outline-none focus:border-[#3533cd] transition-colors resize-none" placeholder="Tell us about your project..."></textarea>
       </div>
 
       <button type="submit" disabled={status === 'loading' || status === 'success'} className="mt-4 bg-[#1a1a1a] hover:bg-[#3533cd] active:scale-[0.98] active:bg-[#2a28a3] text-white py-5 rounded-full font-mono text-sm uppercase tracking-widest transition-all duration-300 flex items-center justify-center gap-2 group">
         {status === 'loading' && <Loader2 className="animate-spin" size={16} />}
         {status === 'idle' && (
           <>
-            Send Message
+            {audit ? "Request my free audit" : "Send message"}
             <ArrowUpRight size={16} className="group-hover:rotate-45 transition-transform" />
           </>
         )}

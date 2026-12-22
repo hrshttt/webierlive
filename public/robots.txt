@@ -53,4 +53,4 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 # Sitemap
-Sitemap: https://webierstudio.com/sitemap.xml
+Sitemap: https://www.webierstudio.com/sitemap.xml

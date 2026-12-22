@@ -25,13 +25,12 @@ export async function POST(req: Request) {
       );
     }
 
-    // Initialize Resend inside the handler so it doesn't run at build time
-    const resend = new Resend(
-      process.env.RESEND_API_KEY || "dummy_key_to_prevent_build_error"
-    );
-
-    await resend.emails.send({
-      from: "Webier Contact <onboarding@resend.dev>",
+    if (!process.env.RESEND_API_KEY) {
+      return NextResponse.json({ error: "Email unavailable" }, { status: 503 });
+    }
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM || "Webier Contact <onboarding@resend.dev>",
       to: "contact@webierstudio.com",
       replyTo: email,
       subject: `New inquiry from ${name} (${service || "Project"})`,
@@ -45,6 +44,9 @@ export async function POST(req: Request) {
       `,
     });
 
+    if (error || !data?.id) {
+      return NextResponse.json({ error: "Email rejected" }, { status: 502 });
+    }
     return NextResponse.json({ success: true });
   } catch {
     return NextResponse.json({ error: "Failed to send" }, { status: 500 });

@@ -464,9 +464,7 @@ const Navbar = () => {
 
           {/* Drawer Footer CTA */}
           <div className="p-4 pt-2 bg-[#f6f6fa]/80 border-t border-black/5">
-            <button
-              type="button"
-              onClick={(e) => scrollToSection("contact", e)}
+            <a href="/free-website-audit"
               className="w-full flex items-center justify-between px-5 py-4 rounded-2xl bg-[#3533CD] hover:bg-black text-white transition-colors duration-300 shadow-lg shadow-[#3533CD]/20 cursor-pointer"
             >
               <div className="text-left">
@@ -474,13 +472,13 @@ const Navbar = () => {
                   Free US Site &amp; SEO Audit
                 </p>
                 <p className="font-display text-base font-black uppercase tracking-wide">
-                  Start a Project
+                  Request an audit
                 </p>
               </div>
               <span className="w-9 h-9 rounded-full bg-white text-[#3533CD] flex items-center justify-center">
                 <ArrowUpRight size={16} />
               </span>
-            </button>
+            </a>
           </div>
         </div>
       </div>

@@ -85,7 +85,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
   };
 
   // Semantic relevance-scored Related Posts are computed on the server and passed via props
-  const postUrl = `https://webierstudio.com/blog/${post.slug}`;
+  const postUrl = `https://www.webierstudio.com/blog/${post.slug}`;
   const twitterShareUrl = `https://twitter.com/intent/tweet?url=${encodeURIComponent(postUrl)}&text=${encodeURIComponent(post.title)}&via=webierstudio`;
   const linkedInShareUrl = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postUrl)}`;
 
@@ -269,7 +269,18 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
             </div>
           </div>
 
-          {/* US Conversion CTA Banner */}
+          <aside className="max-w-3xl mx-auto flex flex-wrap gap-6 pb-10 font-bold underline text-accent2">
+            {post.slug.includes("hospitality") ? (
+              <Link href="/work/east-pointe">See the East Pointe cabin website</Link>
+            ) : post.slug.includes("b2b") ? (
+              <Link href="/work/korden-technologies">Explore the Korden B2B catalog</Link>
+            ) : post.slug.includes("ecommerce") ? (
+              <Link href="/services/ecommerce-development">Ecommerce development</Link>
+            ) : post.category === "SEO" ? (
+              <Link href="/services/seo">Explore technical SEO services</Link>
+            ) : <Link href="/services/web-design">Explore custom web design</Link>}
+            <Link href="/pricing">Compare website pricing in USD</Link>
+          </aside>
           <div className="max-w-3xl mx-auto mb-20 p-8 md:p-10 rounded-3xl bg-[#3533cd] text-white shadow-xl shadow-[#3533cd]/15 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/70 mb-2">
@@ -283,7 +294,7 @@ export default function BlogPostClient({ post, relatedPosts }: BlogPostClientPro
               </p>
             </div>
             <a
-              href="#contact"
+              href="/free-website-audit"
               className="shrink-0 inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-white text-[#3533cd] hover:bg-black hover:text-white font-mono text-xs uppercase tracking-widest font-bold transition-colors"
             >
               Get Free Audit
