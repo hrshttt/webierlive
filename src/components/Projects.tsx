@@ -10,7 +10,7 @@ const projects = [
     year: "2024",
     video: "/eastpointe-opt.mp4",
     poster: "/eastpointe-poster.webp",
-    link: "https://www.eastpointekc.com/",
+    link: "/work/east-pointe",
     tags: ["Kansas City, USA", "Next.js", "Direct Bookings", "SEO"],
     accentColor: "from-[#148ac4]/10 to-[#3533cd]/5",
   },
@@ -21,7 +21,7 @@ const projects = [
     year: "2025",
     video: "/korden-opt.mp4",
     poster: "/korden-poster.webp",
-    link: "https://www.korden.tech/",
+    link: "/work/korden-technologies",
     tags: ["B2B Semiconductor", "React", "UI/UX Design", "Performance"],
     accentColor: "from-[#3533cd]/10 to-[#3533cd]/5",
   },
@@ -32,7 +32,7 @@ const projects = [
     year: "2025",
     video: "/sozo-opt.mp4",
     poster: "/sozo-poster.webp",
-    link: "https://www.sozocorporate.com/",
+    link: "/work/sozo-corporate",
     tags: ["E-Commerce", "Brand Strategy", "AI Integration", "Fast-Load"],
     accentColor: "from-[#FFC947]/10 to-[#3533cd]/5",
   }
@@ -68,6 +68,7 @@ const ProjectVideo = ({ src, poster, title }: { src: string; poster: string; tit
       ([entry]) => {
         isInViewRef.current = entry.isIntersecting;
         if (entry.isIntersecting) {
+          if (video.getAttribute("src") !== src) video.src = src;
           safePlay();
         } else if (!video.paused) {
           video.pause();
@@ -91,18 +92,16 @@ const ProjectVideo = ({ src, poster, title }: { src: string; poster: string; tit
       window.removeEventListener("touchstart", safePlay);
       window.removeEventListener("scroll", safePlay);
     };
-  }, []);
+  }, [src]);
 
   return (
     <video
       ref={videoRef}
-      src={src}
       poster={poster}
-      autoPlay
       muted
       loop
       playsInline
-      preload="auto"
+      preload="none"
       aria-label={`${title} project preview video`}
       className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform transform-gpu"
     />
@@ -159,8 +158,6 @@ const SelectedWorks = () => {
           {projects.map((project, index) => (
             <a 
               href={project.link}
-              target="_blank"
-              rel="noreferrer"
               key={project.id}
               className="group relative flex flex-col bg-white/70 hover:bg-white backdrop-blur-md rounded-[24px] border border-slate-200/40 hover:border-[#3533cd]/20 shadow-md hover:shadow-[0_30px_60px_-15px_rgba(53,51,205,0.12)] overflow-hidden transition-all duration-700"
             >
@@ -208,7 +205,7 @@ const SelectedWorks = () => {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between text-[#3533CD] font-mono text-[10px] uppercase tracking-widest font-black border-t border-slate-100 pt-4">
-                  <span>Launch Project</span>
+                  <span>View case study</span>
                   <div className="w-8 h-8 rounded-full bg-[#3533CD]/10 text-[#3533CD] group-hover:bg-[#3533CD] group-hover:text-white flex items-center justify-center transition-all duration-300">
                     <ArrowUpRight size={14} className="group-hover:rotate-45 transition-transform duration-300" />
                   </div>

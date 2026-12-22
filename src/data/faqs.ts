@@ -22,7 +22,7 @@ export const homeFaqs: FAQItem[] = [
   {
     question: "Why choose Next.js over WordPress or a website builder?",
     answer:
-      "Custom Next.js websites render clean HTML on the server, eliminate bloated plugins, and consistently hit 90+ Core Web Vitals scores. That translates directly into stronger Google rankings, higher AI search citation rates, and faster mobile conversion compared to template builders.",
+      "Next.js lets us serve page content as HTML and add interactive features where needed. We check loading speed, layout stability and responsiveness on the finished site. Results depend on content, hosting and third-party scripts.",
   },
   {
     question: "How does Webier Studio help my business get recommended by ChatGPT and Google AI Overviews?",
@@ -32,7 +32,7 @@ export const homeFaqs: FAQItem[] = [
   {
     question: "Does Webier Studio work across US time zones?",
     answer:
-      "Yes. While we partner with teams globally (US, UK, UAE, and India), most of our clients are US-based—including hospitality brands near Kansas City, B2B technology firms, and growing service companies. We schedule calls during EST, CST, and PST business hours and reply within 24 hours.",
+      "Yes. We work remotely with businesses in the US and internationally. Include your time zone and preferred meeting hours when you contact us.",
   },
   {
     question: "Do you include technical SEO and speed optimization in every build?",

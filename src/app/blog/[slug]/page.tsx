@@ -52,27 +52,27 @@ export async function generateMetadata({
       "Next.js best practices",
       "UI UX design guide",
     ],
-    authors: [{ name: post.author.name, url: "https://webierstudio.com" }],
+    authors: [{ name: post.author.name, url: "https://www.webierstudio.com" }],
     creator: post.author.name,
     publisher: "Webier Studio",
     alternates: {
-      canonical: `https://webierstudio.com/blog/${post.slug}`,
+      canonical: `https://www.webierstudio.com/blog/${post.slug}`,
     },
     openGraph: {
       title: `${post.title} | Webier Studio`,
       description: post.excerpt,
-      url: `https://webierstudio.com/blog/${post.slug}`,
+      url: `https://www.webierstudio.com/blog/${post.slug}`,
       siteName: "Webier Studio",
       type: "article",
       locale: "en_US",
       publishedTime: publishedIso,
-      modifiedTime: publishedIso,
+      modifiedTime: parseDate(post.updatedAt || post.date),
       authors: [post.author.name],
       section: post.category,
       tags: post.tags,
       images: [
         {
-          url: "https://webierstudio.com/og-image.png",
+          url: "https://www.webierstudio.com/og-image.png",
           width: 1200,
           height: 630,
           alt: post.title,
@@ -86,7 +86,7 @@ export async function generateMetadata({
       creator: "@webierstudio",
       title: `${post.title} | Webier Studio`,
       description: post.excerpt,
-      images: ["https://webierstudio.com/og-image.png"],
+      images: ["https://www.webierstudio.com/og-image.png"],
     },
     robots: {
       index: true,
@@ -134,46 +134,40 @@ export default function BlogPostPage({
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    "@id": `https://webierstudio.com/blog/${post.slug}#article`,
+    "@id": `https://www.webierstudio.com/blog/${post.slug}#article`,
     headline: post.title,
     description: post.excerpt,
     image: [
       {
         "@type": "ImageObject",
-        url: "https://webierstudio.com/og-image.png",
+        url: "https://www.webierstudio.com/og-image.png",
         width: 1200,
         height: 630,
       },
     ],
     author: {
-      "@type": "Person",
+      "@type": "Organization",
       name: post.author.name,
-      jobTitle: post.author.role,
-      url: "https://webierstudio.com",
-      worksFor: {
-        "@type": "Organization",
-        name: "Webier Studio",
-        url: "https://webierstudio.com"
-      }
+      url: "https://www.webierstudio.com/about",
     },
     publisher: {
       "@type": "Organization",
       name: "Webier Studio",
-      url: "https://webierstudio.com",
+      url: "https://www.webierstudio.com",
       logo: {
         "@type": "ImageObject",
-        url: "https://webierstudio.com/webierLogo.webp"
+        url: "https://www.webierstudio.com/webierLogo.webp"
       }
     },
     datePublished: parseDate(post.date),
-    dateModified: parseDate(post.date),
+    dateModified: parseDate(post.updatedAt || post.date),
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": `https://webierstudio.com/blog/${post.slug}`,
+      "@id": `https://www.webierstudio.com/blog/${post.slug}`,
     },
     keywords: post.tags.join(", "),
     articleSection: post.category,
-    url: `https://webierstudio.com/blog/${post.slug}`,
+    url: `https://www.webierstudio.com/blog/${post.slug}`,
     inLanguage: "en-US",
     isAccessibleForFree: true,
     wordCount: wordCount,
@@ -220,19 +214,19 @@ export default function BlogPostPage({
         "@type": "ListItem",
         position: 1,
         name: "Home",
-        item: "https://webierstudio.com",
+        item: "https://www.webierstudio.com",
       },
       {
         "@type": "ListItem",
         position: 2,
         name: "Blog",
-        item: "https://webierstudio.com/blog",
+        item: "https://www.webierstudio.com/blog",
       },
       {
         "@type": "ListItem",
         position: 3,
         name: post.title,
-        item: `https://webierstudio.com/blog/${post.slug}`,
+        item: `https://www.webierstudio.com/blog/${post.slug}`,
       },
     ],
   };

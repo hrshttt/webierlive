@@ -17,7 +17,7 @@ const Footer = dynamic(() => import("../components/Footer"));
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  "@id": "https://webierstudio.com/#faq",
+  "@id": "https://www.webierstudio.com/#faq",
   mainEntity: homeFaqs.map((item) => ({
     "@type": "Question",
     name: item.question,

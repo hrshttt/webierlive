@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useState, useRef, useMemo } from "react";
-import { useSearchParams } from "next/navigation";
 import Lenis from "lenis";
 import { Search, ArrowRight, ArrowLeft, BookOpen, Clock, Calendar, ArrowUpDown, ChevronDown, Check } from "lucide-react";
 import Link from "next/link";
@@ -17,16 +16,11 @@ interface BlogListClientProps {
 }
 
 export default function BlogListClient({ posts }: BlogListClientProps) {
-  const searchParams = useSearchParams();
-  const paramQ = searchParams?.get("q") || "";
-  const paramCat = searchParams?.get("category") || "";
-
   type SortMode = "shuffle" | "latest" | "oldest";
 
   const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [searchQuery, setSearchQuery] = useState<string>("");
-  const [showAllPublications, setShowAllPublications] = useState<boolean>(false);
-  const [sortMode, setSortMode] = useState<SortMode>("shuffle");
+  const [sortMode, setSortMode] = useState<SortMode>("latest");
   const [isSortDropdownOpen, setIsSortDropdownOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const sliderRef = useRef<HTMLDivElement>(null);
@@ -45,14 +39,16 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
 
   // Synchronize initial URL query parameters on load
   useEffect(() => {
-    if (paramQ) {
-      setSearchQuery(paramQ);
-    }
-    if (paramCat) {
-      const match = CATEGORIES.find((c) => c.toLowerCase() === paramCat.toLowerCase());
-      if (match) setSelectedCategory(match);
-    }
-  }, [paramQ, paramCat]);
+    const sync = () => {
+      const params = new URLSearchParams(window.location.search);
+      setSearchQuery(params.get("q") || "");
+      const category = params.get("category")?.toLowerCase();
+      setSelectedCategory(CATEGORIES.find(c => c.toLowerCase() === category) || "All");
+    };
+    sync();
+    window.addEventListener("popstate", sync);
+    return () => window.removeEventListener("popstate", sync);
+  }, []);
 
   // Keep browser URL query params synced without triggering full page reload
   const updateUrlParams = (newCat: string, newQuery: string) => {
@@ -221,8 +217,8 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
   const isFiltering = selectedCategory !== "All" || searchQuery !== "";
   
   // Bottom Archive Section Calculations
-  const visiblePublicationsCount = showAllPublications ? sortedArchivePosts.length : 12;
-  const publicationsToShow = sortedArchivePosts.slice(0, visiblePublicationsCount);
+
+  const publicationsToShow = sortedArchivePosts;
 
   // Sorting Options for Minimal Dropdown
   const sortOptions = [
@@ -344,7 +340,6 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   key={cat}
                   onClick={() => {
                     setSelectedCategory(cat);
-                    setShowAllPublications(false); // Reset archive on filter change
                     updateUrlParams(cat, searchQuery);
                   }}
                   className={`px-5 py-2.5 rounded-full text-sm font-bold uppercase tracking-wider transition-all duration-300 whitespace-nowrap ${
@@ -463,7 +458,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                   >
                     {recentContributions.map((post) => (
                       <article
-                        key={post.id}
+                        key={post.slug}
                         className="w-full md:w-[calc(50%-16px)] lg:w-[calc(33.333%-21.3px)] flex-shrink-0 snap-start bg-white/70 backdrop-blur-md rounded-3xl overflow-hidden border border-white/50 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 flex flex-col justify-between group"
                       >
                         <Link href={`/blog/${post.slug}`} className="flex flex-col h-full justify-between p-6">
@@ -528,7 +523,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {publicationsToShow.map((post) => (
                   <article
-                    key={post.id}
+                    key={post.slug}
                     className="bg-white/70 backdrop-blur-md rounded-3xl overflow-hidden border border-white/50 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 flex flex-col justify-between group"
                   >
                     <Link href={`/blog/${post.slug}`} className="flex flex-col h-full justify-between p-6">
@@ -578,18 +573,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
                 ))}
               </div>
 
-              {/* Show All Toggle Button */}
-              {!showAllPublications && sortedArchivePosts.length > 12 && (
-                <div className="flex justify-center mt-16">
-                  <button
-                    onClick={() => setShowAllPublications(true)}
-                    className="px-8 py-4 bg-[#1a1a1a] hover:bg-[#3533cd] active:scale-98 text-white rounded-full font-mono text-sm uppercase tracking-widest transition-all duration-300 shadow-lg shadow-black/10 cursor-pointer flex items-center gap-2"
-                  >
-                    Show All Articles ({posts.length})
-                    <ArrowRight className="w-4.5 h-4.5 transform rotate-90" />
-                  </button>
-                </div>
-              )}
+
             </div>
           </>
         ) : (
@@ -620,7 +604,7 @@ export default function BlogListClient({ posts }: BlogListClientProps) {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {filteredPosts.map((post) => (
                   <article
-                    key={post.id}
+                    key={post.slug}
                     className="bg-white/70 backdrop-blur-md rounded-3xl overflow-hidden border border-white/50 shadow-lg shadow-black/5 hover:shadow-xl hover:shadow-black/10 transition-all duration-300 flex flex-col justify-between group"
                   >
                     <Link href={`/blog/${post.slug}`} className="flex flex-col h-full justify-between p-6">

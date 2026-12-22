@@ -22,13 +22,13 @@ export const viewport: Viewport = {
 // ---------------------------------------------------------------------------
 export const metadata: Metadata = {
   // ── Core ──────────────────────────────────────────────────────────────────
-  metadataBase: new URL("https://webierstudio.com"),
+  metadataBase: new URL("https://www.webierstudio.com"),
   title: {
-    default: "Webier Studio | Web Design, SEO & AI Systems for US Businesses",
+    default: "Web Design & Development for US Businesses | Webier Studio",
     template: "%s | Webier Studio",
   },
   description:
-    "Webier Studio builds high-performance websites, SEO strategies, and AI-powered systems for businesses in the USA. We craft fast, conversion-focused digital experiences using React & Next.js. Get a free quote today.",
+    "Explore custom websites for US businesses, from Missouri vacation rentals to B2B catalogs. Compare USD pricing, see our projects and request a free site audit.",
   keywords: [
     "web design agency USA",
     "web development company",
@@ -66,13 +66,13 @@ export const metadata: Metadata = {
     "web agency for startups",
     "professional website design",
   ],
-  authors: [{ name: "Webier Studio", url: "https://webierstudio.com" }],
+  authors: [{ name: "Webier Studio", url: "https://www.webierstudio.com" }],
   creator: "Webier Studio",
   publisher: "Webier Studio",
 
   // ── Canonical ─────────────────────────────────────────────────────────────
   alternates: {
-    canonical: "https://webierstudio.com",
+    canonical: "https://www.webierstudio.com",
   },
 
   // ── Robots ────────────────────────────────────────────────────────────────
@@ -92,14 +92,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://webierstudio.com",
+    url: "https://www.webierstudio.com",
     siteName: "Webier Studio",
     title: "Webier Studio — Web Design, SEO & AI Systems for US Businesses",
     description:
       "We build high-performance websites, SEO strategies, and AI-powered systems that help US businesses grow online. Premium design. Real results.",
     images: [
       {
-        url: "https://webierstudio.com/og-image.png",
+        url: "https://www.webierstudio.com/og-image.png",
         width: 1200,
         height: 630,
         alt: "Webier Studio — Web Design & AI Systems for US Businesses",
@@ -116,7 +116,7 @@ export const metadata: Metadata = {
     title: "Webier Studio — Web Design, SEO & AI Systems",
     description:
       "High-performance websites, SEO, and AI-powered systems for US businesses. Fast. Conversion-focused. Premium.",
-    images: ["https://webierstudio.com/og-image.png"],
+    images: ["https://www.webierstudio.com/og-image.png"],
   },
 
   // ── Verification (add your codes here when ready) ─────────────────────────
@@ -156,19 +156,15 @@ export const metadata: Metadata = {
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
-  "@id": "https://webierstudio.com/#business",
+  "@id": "https://www.webierstudio.com/#business",
   name: "Webier Studio",
-  url: "https://webierstudio.com",
-  logo: "https://webierstudio.com/webierLogo.webp",
-  image: "https://webierstudio.com/og-image.png",
+  url: "https://www.webierstudio.com",
+  logo: "https://www.webierstudio.com/webierLogo.webp",
+  image: "https://www.webierstudio.com/og-image.png",
   email: "contact@webierstudio.com",
   description:
     "Webier Studio is a premium web design, SEO, and AI systems agency serving US businesses. We build high-performance websites using React and Next.js that drive real business results.",
   foundingDate: "2025",
-  numberOfEmployees: {
-    "@type": "QuantitativeValue",
-    value: 7,
-  },
   areaServed: [
     {
       "@type": "Country",
@@ -276,19 +272,19 @@ const localBusinessSchema = {
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  "@id": "https://webierstudio.com/#website",
+  "@id": "https://www.webierstudio.com/#website",
   name: "Webier Studio",
-  url: "https://webierstudio.com",
+  url: "https://www.webierstudio.com",
   description:
     "Premium web design, SEO, and AI-powered systems for US businesses.",
   publisher: {
-    "@id": "https://webierstudio.com/#business",
+    "@id": "https://www.webierstudio.com/#business",
   },
   potentialAction: {
     "@type": "SearchAction",
     target: {
       "@type": "EntryPoint",
-      urlTemplate: "https://webierstudio.com/blog?q={search_term_string}",
+      urlTemplate: "https://www.webierstudio.com/blog?q={search_term_string}",
     },
     "query-input": "required name=search_term_string",
   },
@@ -298,12 +294,12 @@ const websiteSchema = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  "@id": "https://webierstudio.com/#organization",
+  "@id": "https://www.webierstudio.com/#organization",
   name: "Webier Studio",
-  url: "https://webierstudio.com",
+  url: "https://www.webierstudio.com",
   logo: {
     "@type": "ImageObject",
-    url: "https://webierstudio.com/webierLogo.webp",
+    url: "https://www.webierstudio.com/webierLogo.webp",
   },
   email: "contact@webierstudio.com",
   description:
@@ -330,11 +326,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" dir="ltr">
+    <html lang="en-US" dir="ltr">
       <head>
-        {/* ── Geo Targeting (US-focused) ───────────────────────────────── */}
-        <meta name="geo.region" content="US" />
-        <meta name="geo.placename" content="United States" />
         <meta name="language" content="English" />
 
         {/* ── Preconnect / DNS Prefetch for 3rd-party scripts ──────────── */}

@@ -375,12 +375,9 @@ const Hero: React.FC = () => {
               strokeWidth="1.2"
             />
           </svg>
-          <h1
-            aria-label="Webier Studio — Premium Web Design, SEO & AI Systems Agency"
+          <div aria-hidden="true"
             className="font-display font-bold text-[18vw] leading-[0.8] tracking-tighter text-blue-800 transform scale-x-125 origin-center hero-title overflow-visible whitespace-nowrap"
           >
-            <span className="sr-only">Webier Studio — Premium Web Design, SEO & AI Systems Agency for US Businesses</span>
-            {/* aria-hidden ensures screen readers read the label above, not individual letters */}
             {["W", "E", "B", "I", "E", "R"].map((char, i) => (
               <span
                 key={i}
@@ -390,24 +387,24 @@ const Hero: React.FC = () => {
                 {char}
               </span>
             ))}
-          </h1>
+          </div>
         </div>
 
         {/* Sub-content Container */}
         <div className="mt-12 md:mt-16 flex flex-row items-start text-left gap-4 md:gap-8 max-w-4xl mix-blend-multiply px-4 w-full justify-center">
-          <h2 className="hero-tagline font-display font-bold text-[10px] sm:text-xs md:text-xl text-accent2 tracking-[0.15em] md:tracking-[0.25em] uppercase w-[35%] md:w-1/3 text-right pt-1 md:pt-2">
-            Beyond Digital
-            <br />
-            Boundaries
-          </h2>
+          <h1 className="hero-tagline font-display font-bold text-sm md:text-2xl w-[40%] text-right leading-tight">Custom web design for US businesses</h1>
 
           <div className="block w-[1px] h-16 md:h-20 bg-black/20 hero-desc-container"></div>
 
           <div className="hero-desc-container w-[65%] md:w-2/3 pl-2 md:pl-4">
             <p className="font-display font-medium text-xs sm:text-sm md:text-2xl text-black leading-relaxed">
-              High-performance Next.js websites, technical SEO, and AI systems built for US businesses that want faster rankings and measurable conversions.
+              We build fast websites that help guests find a cabin, buyers request a quote and customers place an order.
             </p>
           </div>
+        </div>
+        <div className="relative z-20 pointer-events-auto flex gap-5 mt-6 text-sm font-bold items-center">
+          <a href="/free-website-audit" className="bg-[#3533cd] text-white rounded-full px-4 py-3">Get a free audit</a>
+          <a href="#work" className="underline">See our work</a>
         </div>
       </div>
 

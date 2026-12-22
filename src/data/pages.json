@@ -1,0 +1,308 @@
+[
+  {
+    "path": "services/web-design",
+    "title": "Small business web design",
+    "description": "Help customers understand what you offer, what it costs and how to get in touch, even on a phone.",
+    "sections": [
+      [
+        "What visitors need first",
+        "We map the questions people ask before a purchase. For a contractor that could mean service areas and past jobs. For a cabin owner it could mean group size and availability."
+      ],
+      [
+        "What you review",
+        "A page map, mobile and desktop designs, and a working site with inquiry forms. Bring your logo, examples of past work and the questions clients ask most often."
+      ]
+    ],
+    "related": "work/east-pointe"
+  },
+  {
+    "path": "services/web-development",
+    "title": "Custom web development",
+    "description": "Connect your public website to the tools your team uses for inquiries, inventory and customer support.",
+    "sections": [
+      [
+        "Start with one real request",
+        "We trace a customer inquiry from the first page to the person who handles it. That defines the forms, routing rules and integrations your site needs."
+      ],
+      [
+        "How we test the handoff",
+        "We check the experience on mobile, submit a sample inquiry, and test what happens when a required field is missing or an integration fails."
+      ]
+    ],
+    "related": "work/korden-technologies"
+  },
+  {
+    "path": "services/website-redesign",
+    "title": "Website redesign services",
+    "description": "Replace an outdated site while keeping the URLs, content and customer journeys that already work.",
+    "sections": [
+      [
+        "Before design starts",
+        "We inventory landing pages, backlinks and contact paths. Send your current URL and tell us which pages generate the most inquiries."
+      ],
+      [
+        "Moving to the new site",
+        "We match old URLs to new pages, redirect retired addresses and test forms. After launch we compare search clicks and inquiries against the starting period."
+      ]
+    ],
+    "related": "services/seo"
+  },
+  {
+    "path": "services/nextjs-development",
+    "title": "Next.js development",
+    "description": "Build a site where search engines can read the page and visitors can still use interactive filters, booking tools and forms.",
+    "sections": [
+      [
+        "Choosing how pages load",
+        "An evergreen service page can be built ahead of time. A live availability calendar needs current data. We separate the two so a slow integration does not hold up the entire page."
+      ],
+      [
+        "What to bring",
+        "Share a sample data feed, your publishing workflow and the pages that change most often. We use those details to scope caching, previews and deployment."
+      ]
+    ],
+    "related": "services/web-development"
+  },
+  {
+    "path": "services/ecommerce-development",
+    "title": "Ecommerce website development",
+    "description": "Make it easier to find a product, choose the right variant and complete checkout on mobile.",
+    "sections": [
+      [
+        "From collection to cart",
+        "We plan collection filters around how people shop, then make availability, sizing and returns clear before checkout."
+      ],
+      [
+        "Before accepting orders",
+        "We test a sample purchase, an unavailable variant and a failed payment. We also check that a customer can return to the cart without losing their selections."
+      ]
+    ],
+    "related": "work/sozo-corporate"
+  },
+  {
+    "path": "services/seo",
+    "title": "Technical SEO services",
+    "description": "Find out which pages search engines can reach and which search visits turn into business inquiries.",
+    "sections": [
+      [
+        "What we inspect",
+        "We compare links, redirects, canonical URLs and sitemap entries. With Search Console access we check which pages receive US impressions and which searches bring visitors."
+      ],
+      [
+        "What you receive",
+        "A prioritized list of affected URLs, recommended changes and verification steps. Ongoing technical SEO starts at $500 per month. Start with a free review of one public URL."
+      ]
+    ],
+    "related": "free-website-audit"
+  },
+  {
+    "path": "services/ui-ux-design",
+    "title": "UI and UX design",
+    "description": "Design forms, navigation and product screens around the decisions your customers make.",
+    "sections": [
+      [
+        "A useful starting point",
+        "Show us a task people abandon. We look at each step, from finding a product to correcting a form error, and identify where the next action is unclear."
+      ],
+      [
+        "Design handoff",
+        "Review clickable screens and the mobile layout before development. We document empty, loading and error states alongside the main flow."
+      ]
+    ],
+    "related": "work/sozo-corporate"
+  },
+  {
+    "path": "services/app-development",
+    "title": "Mobile app development",
+    "description": "Plan and build React Native apps for iOS and Android around the tasks customers repeat most often.",
+    "sections": [
+      [
+        "Decide what belongs in an app",
+        "We compare the need for notifications, camera access and offline use against what a responsive website can do."
+      ],
+      [
+        "First release",
+        "We agree on the shortest complete user journey, define the API and test sign-in, interruptions and recovery on mobile devices."
+      ]
+    ],
+    "related": "services/ui-ux-design"
+  },
+  {
+    "path": "services/branding",
+    "title": "Brand identity design",
+    "description": "Give your team a consistent visual system for the website, marketing materials and product pages.",
+    "sections": [
+      [
+        "Start with your audience",
+        "Bring your current logo and two examples of how people encounter your brand. We check readability, consistency and the impression each example creates."
+      ],
+      [
+        "Using the identity",
+        "We define type, color, spacing and image direction, then apply them to a real page so you can see how the choices work together."
+      ]
+    ],
+    "related": "services/web-design"
+  },
+  {
+    "path": "services/maintenance",
+    "title": "Website maintenance and support",
+    "description": "Keep forms, integrations and content working as your business changes.",
+    "sections": [
+      [
+        "Routine checks",
+        "We agree on the pages and actions that matter most, then check broken links, dependency updates and form delivery against that list."
+      ],
+      [
+        "Planning updates",
+        "Send your stack, hosting provider and expected change frequency. We separate recurring tasks from larger feature requests in the support estimate."
+      ]
+    ],
+    "related": "services/website-redesign"
+  },
+  {
+    "path": "services/ai-automation",
+    "title": "AI workflow automation",
+    "description": "Help staff sort incoming questions and draft responses while keeping a person responsible for important decisions.",
+    "sections": [
+      [
+        "Choose a repeatable task",
+        "Start with a sample of common requests. We identify which answers can come from approved documents and which need a staff member."
+      ],
+      [
+        "Test before rollout",
+        "We compare sample replies against known answers and route uncertain questions to a human. We agree on what information the system may use before connecting it."
+      ]
+    ],
+    "related": "services/web-development"
+  },
+  {
+    "path": "industries/hospitality-web-design",
+    "title": "Hospitality website design",
+    "description": "Show guests how a property feels and help them decide whether it suits their group, dates and travel plans.",
+    "sections": [
+      [
+        "Plan the stay",
+        "A useful property page pairs photography with sleeping arrangements, amenities, location and house rules. Guests should find these details without leaving the page."
+      ],
+      [
+        "Booking handoff",
+        "We map the steps from room selection to your reservation provider and check the handoff on a phone. Share the booking engine you use so we can scope the integration."
+      ]
+    ],
+    "related": "work/east-pointe"
+  },
+  {
+    "path": "industries/b2b-web-design",
+    "title": "B2B and manufacturing web design",
+    "description": "Help purchasing teams evaluate your capabilities and send a request your sales team can act on.",
+    "sections": [
+      [
+        "Organize technical information",
+        "We group products by the terms buyers use. Each page can carry specifications, supporting documents and a clear next step for a quote."
+      ],
+      [
+        "Design the request",
+        "A buyer who knows a part number should be able to submit it with quantity and delivery requirements. A buyer still researching needs a route to a specialist."
+      ]
+    ],
+    "related": "work/korden-technologies"
+  },
+  {
+    "path": "work/east-pointe",
+    "title": "East Pointe lake cabins",
+    "description": "A cabin website for Lake Lafayette in Odessa, Missouri, near Kansas City. The site helps guests compare cabins and plan a group stay.",
+    "sections": [
+      [
+        "Choosing a cabin",
+        "The site separates the cabin collection from shared amenities. Guests can explore individual options before checking practical details such as lake access, parking and kitchens."
+      ],
+      [
+        "Planning beyond the cabin",
+        "Events and nearby attractions have their own pages. Families can explore Kansas City while groups planning a gathering have a direct path to contact the property."
+      ]
+    ],
+    "related": "industries/hospitality-web-design",
+    "asset": "eastpointe",
+    "url": "https://www.eastpointekc.com/"
+  },
+  {
+    "path": "work/korden-technologies",
+    "title": "Korden Technologies",
+    "description": "A B2B website for semiconductor and critical component sourcing, built around how purchasing teams look for parts.",
+    "sections": [
+      [
+        "Finding the right component",
+        "The catalog and filters let buyers narrow their options before contacting the vendor. The key design decision was to put product discovery ahead of general company copy."
+      ],
+      [
+        "From research to inquiry",
+        "The vendor contact path gives buyers a place to follow up on sourcing questions after reviewing the catalog. React powers the interactive browsing experience."
+      ]
+    ],
+    "related": "industries/b2b-web-design",
+    "asset": "korden",
+    "url": "https://www.korden.tech/"
+  },
+  {
+    "path": "work/sozo-corporate",
+    "title": "Sozo Corporate",
+    "description": "An ecommerce storefront for a streetwear brand, with a visual identity built around minimalist clothing and product photography.",
+    "sections": [
+      [
+        "Browsing a collection",
+        "The design gives the clothing room on the page. A restrained visual hierarchy helps shoppers compare products as they move through the collection."
+      ],
+      [
+        "Designing for small screens",
+        "The mobile layout keeps product discovery central. Brand details support the images without filling the screen with competing calls to action."
+      ]
+    ],
+    "related": "services/ecommerce-development",
+    "asset": "sozo",
+    "url": "https://www.sozocorporate.com/"
+  },
+  {
+    "path": "pricing",
+    "title": "Website pricing in USD",
+    "description": "Webier Studio estimates depend on page count, custom features and integrations. These ranges are for our own services.",
+    "sections": [
+      [
+        "$500 to $1,500 · Starter websites",
+        "For a focused offer, portfolio or small site with a contact form. Send your page list and any existing copy to help narrow the estimate."
+      ],
+      [
+        "$1,500 to $5,000 · Business and hospitality",
+        "For a custom site with multiple services, property pages or booking integrations. Custom applications start at $5,000. Ongoing SEO starts at $500 per month. Ask for hosting and maintenance to be itemized separately."
+      ]
+    ],
+    "related": "contact"
+  },
+  {
+    "path": "about",
+    "title": "About Webier Studio",
+    "description": "Ashwin Chhipa and Harshit run a remote design and development studio in India serving businesses in the US and beyond.",
+    "sections": [
+      [
+        "Who builds your site",
+        "Harshit works on the interface and frontend. Ashwin handles backend development and integrations. We plan the customer journey together before building the site."
+      ],
+      [
+        "Working across time zones",
+        "Send your preferred meeting hours and time zone with your inquiry. We agree on review milestones, project scope and USD pricing before work begins."
+      ]
+    ],
+    "related": "work/east-pointe"
+  },
+  {
+    "path": "contact",
+    "title": "Discuss your website",
+    "description": "Share what you want visitors to do, your preferred launch date and any existing site. We will use that information to scope your project.",
+    "sections": []
+  },
+  {
+    "path": "free-website-audit",
+    "title": "Free website and SEO audit",
+    "description": "Send a public website URL and tell us what customers struggle with. We will review the page for search visibility, mobile usability and obstacles to getting in touch.",
+    "sections": []
+  }
+]

@@ -6,6 +6,7 @@ export interface BlogPost {
   category: string;
   readTime: string;
   date: string;
+  updatedAt?: string;
   author: {
     name: string;
     avatar: string;
@@ -425,7 +426,7 @@ export const blogPosts: BlogPost[] = [
 
 
  {
-    id: "4",
+    id: "41",
     slug: "local-seo-guide-small-business-2026",
     title: "Local SEO in 2026: How Small Businesses Can Rank #1 on Google Maps",
     excerpt: "Nearly half of all Google searches have local intent, and most lead to action within 24 hours. Here's the exact playbook small businesses can use to dominate local search and Google Maps in 2026.",
@@ -1021,6 +1022,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: "8",
     slug: "cost-of-business-website-2026-guide",
+    updatedAt: "December 22, 2026",
     title: "How Much Does a Business Website Cost in 2026? A Complete Pricing Breakdown",
     excerpt: "From basic templates to fully custom platforms, website costs vary widely across India, the US, and beyond. Here's a realistic breakdown of what businesses actually pay—and what you're paying for.",
     category: "Business",
@@ -1035,7 +1037,7 @@ export const blogPosts: BlogPost[] = [
     content: [
       {
         type: "paragraph",
-        text: "One of the first questions business owners ask when planning a new website is simple: how much will this cost? Unfortunately, the answer is rarely straightforward. A website can cost anywhere from a few thousand rupees to several lakhs—or a few hundred to tens of thousands of dollars—depending on what's actually being built."
+        text: "Webier Studio quotes $500 to $1,500 for starter sites and $1,500 to $5,000 for business and hospitality sites. These are our USD ranges. Compare what each quote includes before choosing a provider."
       },
       {
         type: "paragraph",
@@ -5097,6 +5099,7 @@ ffmpeg -i input.mp4 -an -c:v libx264 -crf 26 -preset fast -movflags +faststart o
   {
     id: "46",
     slug: "how-much-does-a-website-cost-2026-pricing-guide",
+    updatedAt: "December 22, 2026",
     title: "How Much Does a Website Cost in 2026? A Complete Business Website Pricing Guide",
     excerpt: "Planning to build a website for your business? Understand website development costs, design expenses, hosting, maintenance, and the factors that determine how much you should budget for a professional website in 2026.",
     category: "Business",
@@ -5122,7 +5125,7 @@ ffmpeg -i input.mp4 -an -c:v libx264 -crf 26 -preset fast -movflags +faststart o
       },
       {
         type: "paragraph",
-        text: "Understanding the different cost components helps businesses plan their budgets, compare proposals, and avoid paying for features they do not need. Here is a practical breakdown of website development costs in 2026."
+        text: "Understanding the different cost components helps businesses plan their budgets, compare proposals, and avoid paying for features they do not need. At Webier Studio, a starter site costs $500 to $1,500, business websites range from $1,500 to $5,000 and custom apps start at $5,000. Ask for separate estimates for hosting and ongoing updates."
       },
       {
         type: "heading",

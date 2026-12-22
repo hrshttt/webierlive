@@ -20,6 +20,7 @@ import {
 
 interface StepType {
   id: string;
+  path: string;
   title: string;
   subtitle: string;
   desc: string;
@@ -38,6 +39,7 @@ interface StepType {
 const steps: StepType[] = [
   {
     id: "01",
+    path: "/services/web-development",
     title: "Web Development",
     subtitle: "Build for Scale",
     desc: "High-performance websites crafted for speed, security, and conversions using modern frameworks.",
@@ -50,6 +52,7 @@ const steps: StepType[] = [
   },
   {
     id: "02",
+    path: "/services/app-development",
     title: "App Development",
     subtitle: "Mobile First",
     desc: "Building seamless, intuitive mobile experiences for iOS, Android, and cross-platform using React Native.",
@@ -62,6 +65,7 @@ const steps: StepType[] = [
   },
   {
     id: "03",
+    path: "/services/ui-ux-design",
     title: "UI/UX Design",
     subtitle: "Design That Converts",
     desc: "Human-centered design for interfaces that look stunning and feel effortless, increasing engagement.",
@@ -74,6 +78,7 @@ const steps: StepType[] = [
   },
   {
     id: "04",
+    path: "/services/seo",
     title: "SEO & Performance",
     subtitle: "Visibility That Matters",
     desc: "Boost your rankings with technical SEO, performance optimization, and content structuring.",
@@ -86,6 +91,7 @@ const steps: StepType[] = [
   },
   {
     id: "05",
+    path: "/services/branding",
     title: "Branding",
     subtitle: "Identity That Sticks",
     desc: "Your brand’s visual language—logo, colors, typography, and messaging—designed with precision.",
@@ -98,6 +104,7 @@ const steps: StepType[] = [
   },
   {
     id: "06",
+    path: "/services/maintenance",
     title: "Maintenance & Support",
     subtitle: "Always Up & Running",
     desc: "Continuous monitoring, updates, bug fixes, and enhancements to keep your product performing.",
@@ -346,27 +353,14 @@ const Services = () => {
                     </p>
 
                     <a
-                      href="#contact"
-                      aria-label={`Get a quote for ${step.title}`}
-                      onClick={(e) => {
-                        const el = document.getElementById("contact");
-                        if (el) {
-                          e.preventDefault();
-                          const lenis = (window as Window & { lenis?: { scrollTo: (target: HTMLElement, opts?: { offset?: number; duration?: number }) => void } }).lenis;
-                          if (lenis && typeof lenis.scrollTo === "function") {
-                            lenis.scrollTo(el, { offset: -60, duration: 1.2 });
-                          } else {
-                            el.scrollIntoView({ behavior: "smooth" });
-                          }
-                        }
-                      }}
+                      href={step.path}
                       className="flex items-center gap-3 md:gap-4 cursor-pointer group w-fit mt-auto lg:mt-0"
                     >
                       <div className="w-10 h-10 md:w-12 md:h-12 rounded-full bg-slate-50 border border-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-[#3533CD] group-hover:text-white transition-all">
                         <ArrowRight size={18} className="md:w-5 md:h-5" />
                       </div>
                       <span className="font-mono text-[10px] uppercase tracking-widest text-slate-400 group-hover:text-[#3533CD] transition-colors">
-                        Start a project
+                        Explore {step.title}
                       </span>
                     </a>
                   </div>

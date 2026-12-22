@@ -3,9 +3,9 @@ import { ArrowRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "../data/blogPosts";
 
 const featuredSlugs = [
-  "answer-engine-optimization-aeo-geo-strategy-2027",
-  "agentic-web-ai-ready-websites-mcp-llms-txt-2027",
-  "high-converting-service-website-architecture-2027",
+  "luxury-hospitality-website-design-secrets-2026",
+  "how-much-does-a-website-cost-2026-pricing-guide",
+  "b2b-website-design-features-generate-qualified-leads-2026",
 ];
 
 export default function InsightsPreview() {
@@ -22,7 +22,7 @@ export default function InsightsPreview() {
         <div className="flex flex-col items-center text-center md:flex-row md:justify-between md:items-end md:text-left gap-6 border-b border-black/10 pb-8 mb-12">
           <div>
             <h2 className="font-display text-5xl md:text-7xl lg:text-9xl font-black uppercase tracking-tighter text-[#3533CD] leading-[0.85]">
-              Latest <br />
+              Featured <br />
               <span
                 className="text-transparent"
                 style={{ WebkitTextStroke: "1px #0f172a" }}
