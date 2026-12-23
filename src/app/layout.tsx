@@ -350,13 +350,25 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
 
-        {/* ── PWA Manifest & RSS Feed ──────────────────────────────────── */}
+        {/* ── PWA Manifest, RSS Feed & AI Discovery ─────────────────────── */}
         <link rel="manifest" href="/site.webmanifest" />
         <link
           rel="alternate"
           type="application/rss+xml"
           title="Webier Studio Journal — RSS Feed"
           href="/rss.xml"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Webier Studio — llms.txt"
+          href="/llms.txt"
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="Webier Studio — Full AI Summary"
+          href="/llms-full.txt"
         />
 
         {/* ── Structured Data (JSON-LD) ────────────────────────────────── */}

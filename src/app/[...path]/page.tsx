@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
 import { ContactForm } from "../../components/Contact";
+import CaseStudyVideo from "../../components/CaseStudyVideo";
 import pages from "../../data/pages.json";
 
 type Props = { params: { path: string[] } };
@@ -35,11 +37,50 @@ export default function StudioPage(props: Props) {
   const audit = path === "free-website-audit";
   const service = path.startsWith("services/");
   const category = asset ? "Case study" : service ? "Services" : path.startsWith("industries/") ? "Industries" : "Studio";
-  const schema = {
+  const pageUrl = origin + "/" + path;
+
+  const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
-    "@type": service ? "Service" : "WebPage",
-    name: title, description, url: origin + "/" + path,
-    ...(service && { provider: { "@id": origin + "/#organization" } }),
+    "@graph": [
+      {
+        "@type": service ? "Service" : asset ? "CreativeWork" : "WebPage",
+        "@id": pageUrl + "#main",
+        name: title,
+        description,
+        url: pageUrl,
+        ...(service && { provider: { "@id": origin + "/#organization" } }),
+        ...(asset && {
+          creator: { "@id": origin + "/#organization" },
+          image: origin + "/" + asset + "-poster.webp",
+          ...(url && { sameAs: url, isBasedOn: url }),
+        }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: origin },
+          ...(asset
+            ? [
+                { "@type": "ListItem", position: 2, name: "Work", item: origin + "/#work" },
+                { "@type": "ListItem", position: 3, name: title, item: pageUrl },
+              ]
+            : [{ "@type": "ListItem", position: 2, name: title, item: pageUrl }]),
+        ],
+      },
+      ...(asset
+        ? [
+            {
+              "@type": "VideoObject",
+              name: title + " website preview",
+              description,
+              thumbnailUrl: [origin + "/" + asset + "-poster.webp"],
+              contentUrl: origin + "/" + asset + "-opt.mp4",
+              uploadDate: "2026-12-23T00:00:00Z",
+              publisher: { "@id": origin + "/#organization" },
+            },
+          ]
+        : []),
+    ],
   };
 
   return (
@@ -58,8 +99,12 @@ export default function StudioPage(props: Props) {
         <p className="text-xl md:text-2xl max-w-3xl leading-relaxed">{description}</p>
       </header>
       {asset && (
-        <video controls playsInline preload="none" muted aria-label={title + " website preview"}
-          className="mt-12 w-full rounded-3xl" poster={"/" + asset + "-poster.webp"} src={"/" + asset + "-opt.mp4"} />
+        <CaseStudyVideo
+          src={"/" + asset + "-opt.mp4"}
+          poster={"/" + asset + "-poster.webp"}
+          title={title}
+          url={url}
+        />
       )}
       {sections.map(([heading, copy]) => (
         <section key={heading} className="grid md:grid-cols-2 gap-6 border-t border-black/15 mt-12 pt-8">
@@ -68,10 +113,25 @@ export default function StudioPage(props: Props) {
         </section>
       ))}
       {next ? (
-        <aside className="flex flex-wrap gap-6 items-center my-14 font-bold">
-          <Link href="/contact" className="bg-accent2 text-white px-6 py-4 rounded-full">Discuss a project</Link>
-          {url && <a className="underline" href={url}>Visit {title}</a>}
-          {next.path !== "contact" && <Link className="underline" href={"/" + next.path}>{next.title}</Link>}
+        <aside className="flex flex-wrap gap-4 items-center my-14 font-bold">
+          <Link href="/contact" className="bg-accent2 text-white hover:bg-accent2/90 px-6 py-4 rounded-full transition-colors">
+            Discuss a project
+          </Link>
+          {url && (
+            <a
+              className="group inline-flex items-center gap-2 px-6 py-4 rounded-full border border-slate-300/80 bg-white/70 hover:bg-white hover:border-accent2/40 hover:text-accent2 transition-colors"
+              href={url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Visit {title}
+              <ArrowUpRight
+                size={16}
+                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200"
+              />
+            </a>
+          )}
+          {next.path !== "contact" && <Link className="underline ml-1" href={"/" + next.path}>{next.title}</Link>}
         </aside>
       ) : (
         <>

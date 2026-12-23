@@ -35,6 +35,17 @@ const projects = [
     link: "/work/sozo-corporate",
     tags: ["E-Commerce", "Brand Strategy", "AI Integration", "Fast-Load"],
     accentColor: "from-[#FFC947]/10 to-[#3533cd]/5",
+  },
+  {
+    id: "04",
+    title: "COAST ROAD CAPITAL",
+    desc: "North American freight railcar leasing and fleet sourcing platform featuring an interactive cost estimator, 3D railcar viewer, and site selection tools.",
+    year: "2026",
+    video: "/crc-opt.mp4",
+    poster: "/crc-poster.webp",
+    link: "/work/coast-road-capital",
+    tags: ["Rail & Logistics", "3D Viewer", "Cost Estimator", "Lead Gen"],
+    accentColor: "from-[#aa2e1f]/10 to-[#3533cd]/5",
   }
 ];
 
@@ -154,8 +165,8 @@ const SelectedWorks = () => {
 
       {/* PROJECTS GRID */}
       <div className="max-w-[1400px] mx-auto px-4 md:px-8 lg:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
-          {projects.map((project, index) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
+          {projects.map((project) => (
             <a 
               href={project.link}
               key={project.id}

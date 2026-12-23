@@ -28,12 +28,49 @@ const faqSchema = {
   })),
 };
 
+const portfolioSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": "https://www.webierstudio.com/#projects",
+  name: "Webier Studio Selected Works",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "East Pointe",
+      url: "https://www.webierstudio.com/work/east-pointe",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Korden Technologies",
+      url: "https://www.webierstudio.com/work/korden-technologies",
+    },
+    {
+      "@type": "ListItem",
+      position: 3,
+      name: "Sozo Corporate",
+      url: "https://www.webierstudio.com/work/sozo-corporate",
+    },
+    {
+      "@type": "ListItem",
+      position: 4,
+      name: "Coast Road Capital",
+      url: "https://www.webierstudio.com/work/coast-road-capital",
+    },
+  ],
+};
+
 export default function Home() {
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(portfolioSchema) }}
       />
       <HomeScrollManager />
       <Navbar />

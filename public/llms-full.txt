@@ -1,0 +1,94 @@
+# Webier Studio — Full Reference (`llms-full.txt`)
+
+> Webier Studio (`https://www.webierstudio.com`) is a remote web design, custom Next.js/React development, technical SEO, and AI workflow automation studio serving US and international businesses.
+
+Contact: `contact@webierstudio.com` | WhatsApp: `https://wa.me/918209965066` | LinkedIn: `https://www.linkedin.com/company/webierdev/` | Instagram: `https://www.instagram.com/webier.in/`
+
+---
+
+## Core Services
+
+- **Small business web design** (`https://www.webierstudio.com/services/web-design`): Help customers understand what you offer, what it costs and how to get in touch, even on a phone.
+- **Custom web development** (`https://www.webierstudio.com/services/web-development`): Connect your public website to the tools your team uses for inquiries, inventory and customer support.
+- **Website redesign services** (`https://www.webierstudio.com/services/website-redesign`): Replace an outdated site while keeping the URLs, content and customer journeys that already work.
+- **Next.js development** (`https://www.webierstudio.com/services/nextjs-development`): Build a site where search engines can read the page and visitors can still use interactive filters, booking tools and forms.
+- **Ecommerce website development** (`https://www.webierstudio.com/services/ecommerce-development`): Make it easier to find a product, choose the right variant and complete checkout on mobile.
+- **Technical SEO services** (`https://www.webierstudio.com/services/seo`): Find out which pages search engines can reach and which search visits turn into business inquiries. Ongoing technical SEO starts at $500 per month.
+- **UI and UX design** (`https://www.webierstudio.com/services/ui-ux-design`): Design forms, navigation and product screens around the decisions your customers make.
+- **Mobile app development** (`https://www.webierstudio.com/services/app-development`): Plan and build React Native apps for iOS and Android around the tasks customers repeat most often.
+- **Brand identity design** (`https://www.webierstudio.com/services/branding`): Give your team a consistent visual system for the website, marketing materials and product pages.
+- **Website maintenance and support** (`https://www.webierstudio.com/services/maintenance`): Keep forms, integrations and content working as your business changes.
+- **AI workflow automation** (`https://www.webierstudio.com/services/ai-automation`): Help staff sort incoming questions and draft responses while keeping a person responsible for important decisions.
+
+## Industries
+
+- **Hospitality website design** (`https://www.webierstudio.com/industries/hospitality-web-design`): Direct-booking property sites with photography, sleeping arrangements, amenities, location and booking-engine handoff.
+- **B2B and manufacturing web design** (`https://www.webierstudio.com/industries/b2b-web-design`): Technical catalogs, specification layouts and quote-request flows built for purchasing teams.
+
+---
+
+## Selected Works & Case Studies
+
+### 1. East Pointe lake cabins
+- Case study: `https://www.webierstudio.com/work/east-pointe`
+- Live website: `https://www.eastpointekc.com/`
+- Summary: A cabin website for Lake Lafayette in Odessa, Missouri, near Kansas City. Built to help guests compare cabins, explore amenities and nearby attractions, and plan group stays with direct booking inquiry paths.
+
+### 2. Korden Technologies
+- Case study: `https://www.webierstudio.com/work/korden-technologies`
+- Live website: `https://www.korden.tech/`
+- Summary: A B2B React website for semiconductor and critical component sourcing. Built around how purchasing teams search catalogs, filter options, and contact the vendor about part sourcing.
+
+### 3. Sozo Corporate
+- Case study: `https://www.webierstudio.com/work/sozo-corporate`
+- Live website: `https://www.sozocorporate.com/`
+- Summary: An ecommerce storefront for a modern streetwear brand, focused on minimalist product photography, clean collection browsing, and mobile-first product discovery.
+
+### 4. Coast Road Capital
+- Case study: `https://www.webierstudio.com/work/coast-road-capital`
+- Live website: `https://www.crcrailsolutions.com/`
+- Summary: A freight railcar leasing and fleet sourcing platform for Coast Road Capital in Tampa, Florida, built for North American industrial shippers. Includes seven railcar categories, an interactive cost estimator, a 3D railcar viewer, rail-served site selection tools, and a direct availability quote form.
+
+---
+
+## Pricing (USD)
+
+- **Starter websites ($500 – $1,500):** Focused offer, portfolio, or small site with a contact form.
+- **Business and hospitality websites ($1,500 – $5,000):** Custom multi-page sites, property pages, or booking integrations.
+- **Custom applications & platforms ($5,000+):** Full-scale web apps, interactive tools, or custom ecommerce platforms.
+- **Ongoing technical SEO ($500+/month):** Search visibility, structured data, and optimization retainers.
+- **Free audit (`https://www.webierstudio.com/free-website-audit`):** Free review of one public URL covering search visibility, mobile usability, and inquiry friction.
+
+---
+
+## Frequently Asked Questions
+
+**Q: What services does Webier Studio offer for US businesses?**
+Webier Studio builds custom Next.js and React websites, UI/UX design systems, technical SEO & Answer Engine Optimization (AEO/GEO), branding, and AI chatbot or workflow automation—helping US hospitality, SaaS, B2B, and service businesses convert organic traffic into qualified leads.
+
+**Q: How much does a custom website or SEO retainer cost?**
+Starter websites range from $500–$1,500, full business and hospitality websites range from $1,500–$5,000, and custom web apps or full-scale platforms start at $5,000+. Ongoing technical SEO, content cluster, and AI search optimization retainers start from $500/month.
+
+**Q: How long does it take to launch a new website?**
+Most custom business websites launch in 4–6 weeks, while larger e-commerce storefronts or custom web applications take 6–12 weeks. We share a milestone schedule before kickoff and maintain daily US time-zone overlap.
+
+**Q: Why choose Next.js over WordPress or a website builder?**
+Next.js lets us serve page content as HTML and add interactive features where needed. We check loading speed, layout stability and responsiveness on the finished site. Results depend on content, hosting and third-party scripts.
+
+**Q: How does Webier Studio help my business get recommended by ChatGPT and Google AI Overviews?**
+We pair foundational technical SEO with Answer Engine Optimization (AEO) and Generative Engine Optimization (GEO): server-rendered semantic HTML, connected JSON-LD schemas, llms.txt indexing, answer-first content structures, and verifiable case-study proof.
+
+**Q: Does Webier Studio work across US time zones?**
+Yes. We work remotely with businesses in the US and internationally. Include your time zone and preferred meeting hours when you contact us.
+
+**Q: Do you include technical SEO and speed optimization in every build?**
+Yes. Every website we ship includes semantic heading hierarchy, canonical tags, automated XML sitemaps, OpenGraph metadata, JSON-LD structured data, AVIF/WebP image optimization, and Core Web Vitals tuning.
+
+**Q: Can you redesign and speed up an existing slow website without losing Google rankings?**
+Yes. We run a full URL inventory and redirect mapping before launch, preserve high-performing content and metadata, eliminate render-blocking assets, and verify indexation in Google Search Console immediately after cutover.
+
+---
+
+*Last updated: 2026-12-23*
+*Compact summary: https://www.webierstudio.com/llms.txt*
+

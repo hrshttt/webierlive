@@ -262,6 +262,24 @@
     "url": "https://www.sozocorporate.com/"
   },
   {
+    "path": "work/coast-road-capital",
+    "title": "Coast Road Capital",
+    "description": "A freight railcar leasing and fleet sourcing platform for Coast Road Capital in Tampa, Florida, built for North American industrial shippers.",
+    "sections": [
+      [
+        "Interactive rail planning tools",
+        "Shippers can explore seven railcar categories, compare lease structures with a cost estimator, inspect equipment in a 3D railcar viewer, and evaluate rail-served sites before speaking with a specialist."
+      ],
+      [
+        "Built for fast quote inquiries",
+        "The hero pairs a clear equipment sourcing pitch with a direct availability request form covering car type, fleet size, and siding details, connecting industrial buyers straight to the leasing desk."
+      ]
+    ],
+    "related": "industries/b2b-web-design",
+    "asset": "crc",
+    "url": "https://www.crcrailsolutions.com/"
+  },
+  {
     "path": "pricing",
     "title": "Website pricing in USD",
     "description": "Webier Studio estimates depend on page count, custom features and integrations. These ranges are for our own services.",
